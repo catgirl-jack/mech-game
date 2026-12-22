@@ -14,6 +14,7 @@ const frame: Chassis = {
   cost: 100_000,
   space: { head: 1, torso: 6, leftArm: 4, rightArm: 4, legs: 2 },
   maxArmour: { head: 10, torso: 50, leftArm: 25, rightArm: 25, legs: 40 },
+  structure: { head: 5, torso: 40, leftArm: 20, rightArm: 20, legs: 30 },
 };
 const cannon: Weapon = {
   id: 'cannon',
@@ -25,6 +26,9 @@ const cannon: Weapon = {
   power: 3,
   cost: 40_000,
   damage: 10,
+  shots: 1,
+  accuracy: 70,
+  minRange: 0,
   range: 500,
 };
 const sink: System = { id: 'sink', name: 'Heat Sink', weight: 500, space: 1, cooling: 2, power: 0, cost: 2_000 };

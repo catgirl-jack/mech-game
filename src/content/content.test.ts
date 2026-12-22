@@ -14,6 +14,9 @@ const weapon = {
   power: 2,
   cost: 90000,
   damage: 12,
+  shots: 1,
+  accuracy: 70,
+  minRange: 0,
   range: 600,
 };
 const locations = { head: 1, torso: 10, leftArm: 6, rightArm: 6, legs: 4 };
@@ -28,6 +31,7 @@ const chassis = {
   cost: 1200000,
   space: locations,
   maxArmour: { head: 10, torso: 60, leftArm: 30, rightArm: 30, legs: 50 },
+  structure: { head: 5, torso: 40, leftArm: 20, rightArm: 20, legs: 30 },
 };
 const without = (entry: object, field: string) =>
   Object.fromEntries(Object.entries(entry).filter(([key]) => key !== field));
@@ -87,6 +91,12 @@ describe('the content checker', () => {
   it('rejects a frame that leaves no weight for equipment', () => {
     expect(checkChassis([{ ...chassis, frameWeight: 45000 }])).toEqual([
       'chassis "test-frame": frameWeight 45000 must be less than maxWeight 45000',
+    ]);
+  });
+
+  it('rejects a weapon that cannot fire at any range', () => {
+    expect(checkWeapons([{ ...weapon, minRange: 600 }])).toEqual([
+      'weapon "test-cannon": minRange 600 must be less than range 600',
     ]);
   });
 

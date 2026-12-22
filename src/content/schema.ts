@@ -20,7 +20,15 @@ export interface Weapon {
   heat: number;
   power: number;
   cost: number;
+  /** Damage done by each shot that hits. */
   damage: number;
+  /** Shots fired each round. Each one rolls to hit by itself. */
+  shots: number;
+  /** The chance to hit, as a percentage, before anything else is counted. */
+  accuracy: number;
+  /** Closer than this, the weapon is hard to aim. */
+  minRange: number;
+  /** It cannot fire further than this. */
   range: number;
 }
 
@@ -51,6 +59,8 @@ export interface Chassis {
   space: Record<Location, number>;
   /** The most armour each location can carry. */
   maxArmour: Record<Location, number>;
+  /** The damage each location can take once its armour is gone. */
+  structure: Record<Location, number>;
 }
 
 /** Returns what is wrong with a value, or null if it is fine. */
@@ -97,6 +107,9 @@ const weaponShape: Record<keyof Weapon, Check | Shape> = {
   power: whole(0, 1_000),
   cost: whole(0, 100_000_000),
   damage: whole(1, 10_000),
+  shots: whole(1, 20),
+  accuracy: whole(5, 95),
+  minRange: whole(0, 5_000),
   range: whole(1, 5_000),
 };
 
@@ -121,6 +134,7 @@ const chassisShape: Record<keyof Chassis, Check | Shape> = {
   cost: whole(0, 100_000_000),
   space: perLocation(0, 40),
   maxArmour: perLocation(1, 10_000),
+  structure: perLocation(1, 10_000),
 };
 
 function checkShape(value: Record<string, unknown>, shape: Shape, path: string): string[] {
@@ -169,7 +183,12 @@ function checkList(kind: string, list: unknown, shape: Shape, extra: (entry: Rec
 }
 
 /** Returns every problem in a list of weapons. An empty result means they are all valid. */
-export const checkWeapons = (list: unknown) => checkList('weapon', list, weaponShape, () => []);
+export const checkWeapons = (list: unknown) => 
+  checkList('weapon', list, weaponShape, ({ minRange, range }) =>
+    (minRange as number) < (range as number)
+      ? []
+      : [`minRange ${show(minRange)} must be less than range ${show(range)}`],
+  );
 
 /** Returns every problem in a list of systems. An empty result means they are all valid. */
 export const checkSystems = (list: unknown) =>
