@@ -2,6 +2,14 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-22: Fights run in rounds, and both sides act at once
+
+A round is five seconds. Rounds make the numbers easy to explain ("24 heat made, 18 cooled"), which matters more here than smooth motion. Both mechs act on how things stood when the round began, so neither gains from going first. A fight still going after 60 rounds is a draw.
+
+## 2026-12-22: Each fighter has its own stream of rolls
+
+Changing one mech never alters the other one's luck. Players and balance tests can then compare two builds on the same seed and see the effect of the change, not of different dice.
+
 ## 2026-12-22: Content uses whole numbers and real units
 
 Weight is in kilograms, range in metres and cost in credits. Whole numbers give the same result on every machine, and kilograms allow small differences between parts without fractions.
