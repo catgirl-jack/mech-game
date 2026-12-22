@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import chassisData from './chassis.json';
-import { checkChassis, checkWeapons } from './schema';
+import { checkChassis, checkSharedIds, checkSystems, checkWeapons } from './schema';
+import systemData from './systems.json';
 import weaponData from './weapons.json';
 
 const weapon = {
@@ -33,7 +34,12 @@ const without = (entry: object, field: string) =>
 
 describe('the real content files', () => {
   it('are valid', () => {
-    expect([...checkWeapons(weaponData), ...checkChassis(chassisData)]).toEqual([]);
+    expect([
+      ...checkWeapons(weaponData),
+      ...checkSystems(systemData),
+      ...checkSharedIds(weaponData, systemData),
+      ...checkChassis(chassisData),
+    ]).toEqual([]);
   });
 });
 
@@ -60,6 +66,21 @@ describe('the content checker', () => {
     ]);
     expect(checkChassis([{ ...chassis, space: 5 }])).toEqual([
       'chassis "test-frame": space must be a group of values, but is 5',
+    ]);
+  });
+
+  it('rejects a system that does nothing', () => {
+    const sink = { id: 'test-sink', name: 'Test Sink', weight: 1000, space: 1, cooling: 3, power: 0, cost: 2000 };
+    expect(checkSystems([sink])).toEqual([]);
+    expect(checkSystems([{ ...sink, cooling: 0 }])).toEqual([
+      'system "test-sink": it does nothing, because cooling and power are both 0',
+    ]);
+  });
+
+  it('rejects an id used by both a weapon and a system', () => {
+    expect(checkSharedIds([weapon], [{ id: 'other' }])).toEqual([]);
+    expect(checkSharedIds([weapon], [{ id: 'test-cannon' }])).toEqual([
+      'system "test-cannon": id "test-cannon" is already used by a weapon',
     ]);
   });
 

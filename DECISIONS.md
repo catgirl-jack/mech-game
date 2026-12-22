@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-22: Four limits are hard, and heat is a choice
+
+A mech cannot go over its weight, power, space or armour limits. It can carry weapons that make more heat than it can cool. Running hot is a risk the player takes in a fight, not a mistake to block in the mech lab.
+
+One point of armour stops one point of damage, weighs 20 kg and costs 500 credits. These are starting values.
+
 ## 2026-12-22: Fights run in rounds, and both sides act at once
 
 A round is five seconds. Rounds make the numbers easy to explain ("24 heat made, 18 cooled"), which matters more here than smooth motion. Both mechs act on how things stood when the round began, so neither gains from going first. A fight still going after 60 rounds is a draw.

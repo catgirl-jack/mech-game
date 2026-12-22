@@ -24,6 +24,19 @@ export interface Weapon {
   range: number;
 }
 
+/** Equipment that is not a weapon, such as a heat sink or an extra generator. */
+export interface System {
+  id: string;
+  name: string;
+  weight: number;
+  space: number;
+  /** Heat removed each round. */
+  cooling: number;
+  /** Power it adds. */
+  power: number;
+  cost: number;
+}
+
 export interface Chassis {
   id: string;
   name: string;
@@ -87,6 +100,16 @@ const weaponShape: Record<keyof Weapon, Check | Shape> = {
   range: whole(1, 5_000),
 };
 
+const systemShape: Record<keyof System, Check | Shape> = {
+  id,
+  name,
+  weight: whole(1, 50_000),
+  space: whole(1, 20),
+  cooling: whole(0, 1_000),
+  power: whole(0, 1_000),
+  cost: whole(0, 100_000_000),
+};
+
 const chassisShape: Record<keyof Chassis, Check | Shape> = {
   id,
   name,
@@ -148,6 +171,12 @@ function checkList(kind: string, list: unknown, shape: Shape, extra: (entry: Rec
 /** Returns every problem in a list of weapons. An empty result means they are all valid. */
 export const checkWeapons = (list: unknown) => checkList('weapon', list, weaponShape, () => []);
 
+/** Returns every problem in a list of systems. An empty result means they are all valid. */
+export const checkSystems = (list: unknown) =>
+  checkList('system', list, systemShape, ({ cooling, power }) =>
+    cooling === 0 && power === 0 ? ['it does nothing, because cooling and power are both 0'] : [],
+  );
+
 /** Returns every problem in a list of chassis. An empty result means they are all valid. */
 export const checkChassis = (list: unknown) =>
   checkList('chassis', list, chassisShape, ({ frameWeight, maxWeight }) =>
@@ -155,3 +184,12 @@ export const checkChassis = (list: unknown) =>
       ? []
       : [`frameWeight ${show(frameWeight)} must be less than maxWeight ${show(maxWeight)}`],
   );
+
+/** Weapons and systems are fitted to a mech by id, so an id must not mean one of each. */
+export function checkSharedIds(weapons: unknown, systems: unknown): string[] {
+  const ids = (list: unknown) => (Array.isArray(list) ? list.filter(isRecord).map((entry) => entry.id) : []);
+  const taken = new Set(ids(weapons));
+  return ids(systems)
+    .filter((entry) => taken.has(entry))
+    .map((entry) => `system ${show(entry)}: id ${show(entry)} is already used by a weapon`);
+}
