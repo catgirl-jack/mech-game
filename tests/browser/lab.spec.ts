@@ -27,7 +27,9 @@ test('fitting parts updates the numbers, and says why a mech is not ready', asyn
   await page.getByLabel('Fit a part to right arm').selectOption('slug-cannon');
   await expect(page.getByRole('status')).toContainText(/Weight is over the limit by \d+: \d+ used, 40000 allowed/);
 
-  await torso.getByRole('button', { name: 'Remove Slug cannon from torso' }).first().click();
+  // Taking off every cannon always brings it back under, whatever they weigh.
+  const cannons = page.getByRole('button', { name: /^Remove Slug cannon/ });
+  while ((await cannons.count()) > 0) await cannons.first().click();
   await expect(page.getByRole('status')).toContainText(status);
 });
 
