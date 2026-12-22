@@ -13,15 +13,32 @@ Read `GOALS.md` and `DECISIONS.md` before starting. The plan is in `docs/PLAN.md
 5. Run `npm run check`, then `npm run build && npm run test:browser`. If Playwright has no browser, set `CHROMIUM_PATH` to an installed one.
 6. Look at any screen you changed, on desktop and phone sizes.
 7. Open a pull request that says what changed, what you decided and why, and how to try it. Link the issue.
+8. Review the pull request, then merge it if the rules below allow.
 
 If the current milestone has no issues left, write a summary of it, open a `needs-jack` issue asking for approval, and stop.
 
 If three attempts at the same problem fail, open an issue describing it and stop.
 
+## Reviewing and merging
+
+Claude may merge its own pull requests. Before merging:
+
+1. Read the whole diff again as if someone else wrote it. Look for bugs, missing tests, rules in `GOALS.md` it breaks, and anything unsafe to publish.
+2. Try to break the change, not only confirm that it works.
+3. Fix what you find. Post the review as a comment, including anything you chose not to fix.
+4. Confirm that the `checks` job passed on the latest commit. If it did not run, do not merge.
+5. After merging, confirm that the site published.
+
+Leave these for the owner to merge:
+
+- Changes to `CLAUDE.md`, `GOALS.md` or the licence.
+- Changes to the checks: `.github/`, `tools/check-repo.mjs`, or the lint, type and test settings.
+- Anything the table below gives to the owner.
+
 ## Hard rules
 
 - Never push to `main`. All changes go through pull requests.
-- The owner merges pull requests. Do not merge them or turn on auto-merge.
+- Never merge without the review described above.
 - Never weaken, skip or delete a check to make a change pass.
 - Do not start a milestone before the owner approves the one before it.
 - Never commit secrets, personal details or files from other games.
