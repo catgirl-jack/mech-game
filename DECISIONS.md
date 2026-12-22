@@ -2,6 +2,13 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-22: Watching a fight
+
+- The whole fight is worked out before the replay starts. Watching, skipping and stepping back never change the result.
+- Each round shows both mechs, the distance to scale and a plain-English list of what happened. Every shot opens to show how its chance was worked out.
+- The enemy's full build and orders are shown before the fight. Working out an answer is the game, and hidden information would turn it into guesswork.
+- The replay does not start by itself for anyone who has asked their device for less motion.
+
 ## 2026-12-22: The game looks like a workshop service sheet
 
 Galvanised grey, printed paper and three machine enamels: teal for working, yellow for exposed and oxide red for lost or over a limit. The player is an engineer first, and dark screens with one glowing accent are what most games in this genre already use.
