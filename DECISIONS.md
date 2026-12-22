@@ -2,6 +2,14 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-22: How the report finds the cause of a loss
+
+It adds up all the damage a mech could have done if every weapon fired every round at its listed accuracy. Each point was either done or lost for a named reason, such as being out of range or shut down. The cause is the biggest gap between the two sides, counting firepower and armour as well.
+
+It also runs the same fight with 100 fixed sets of dice and shows how many the mech wins. That separates bad luck from a bad plan, and lets a player see whether a change to a build really helped.
+
+Advice is one short line, and only after a loss. It says what to fix, never which parts to fit.
+
 ## 2026-12-22: Watching a fight
 
 - The whole fight is worked out before the replay starts. Watching, skipping and stepping back never change the result.

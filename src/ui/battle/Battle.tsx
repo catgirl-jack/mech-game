@@ -94,7 +94,7 @@ export function Battle({ fight, onFinish }: { fight: Fight; onFinish: () => void
           ))}
         </div>
         <button type="button" onClick={onFinish}>
-          {ended ? 'Finish' : 'Skip to the end'}
+          {ended ? 'See the report' : 'Skip to the report'}
         </button>
         <Slider label="Round" reading={`${round} of ${rounds}`} value={round} min={0} max={rounds} onChange={stepTo} />
       </div>
