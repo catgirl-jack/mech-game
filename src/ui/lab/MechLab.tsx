@@ -15,11 +15,15 @@ interface Props {
   onChassis: (id: string) => void;
   onBuild: (build: Build) => void;
   onOrders: (orders: Orders) => void;
+  /** Reasons outside the build itself, such as a contract's weight limit. */
+  refusals: readonly string[];
+  onFight: () => void;
 }
 
-export function MechLab({ build, orders, onChassis, onBuild, onOrders }: Props) {
+export function MechLab({ build, orders, onChassis, onBuild, onOrders, refusals, onFight }: Props) {
   const chassis = findChassis(build.chassis);
-  const { problems, report } = checkBuild(build, catalogue);
+  const { problems: faults, report } = checkBuild(build, catalogue);
+  const problems = [...refusals, ...faults];
   const parts = Object.fromEntries(
     LOCATIONS.map((location): [Location, PartState] => [
       location,
@@ -58,19 +62,24 @@ export function MechLab({ build, orders, onChassis, onBuild, onOrders }: Props) 
       </section>
 
       <div className="side">
-        <div className="verdict" role="status">
-          {problems.length === 0 ? (
-            <p className="ready">Ready to fight.</p>
-          ) : (
-            <>
-              <p className="not-ready">Not ready to fight.</p>
-              <ul>
-                {problems.map((problem) => (
-                  <li key={problem}>{problem}</li>
-                ))}
-              </ul>
-            </>
-          )}
+        <div className="verdict">
+          <div role="status">
+            {problems.length === 0 ? (
+              <p className="ready">Ready to fight.</p>
+            ) : (
+              <>
+                <p className="not-ready">Not ready to fight.</p>
+                <ul>
+                  {problems.map((problem) => (
+                    <li key={problem}>{problem}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+          <button type="button" className="main" disabled={problems.length > 0} onClick={onFight}>
+            Fight
+          </button>
         </div>
         {report ? <Totals report={report} /> : null}
         <OrdersPanel orders={orders} heatLimit={chassis.heatLimit} onChange={onOrders} />

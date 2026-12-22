@@ -69,7 +69,8 @@ export function MechDiagram({ chassis, parts, title }: { chassis: Chassis; parts
         const filled = box.height * Math.max(0, Math.min(1, level));
         return (
           <g key={location} className={`mech-part ${state}`}>
-            <path d={paths[location]} className="mech-base" fill={state === 'gone' ? `url(#${id}-gone)` : undefined} />
+            <path d={paths[location]} className="mech-base" />
+            {state === 'gone' ? <path d={paths[location]} fill={`url(#${id}-gone)`} /> : null}
             {state === 'gone' ? null : (
               <rect
                 className="mech-level"
