@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import chassisData from './chassis.json';
-import { checkChassis, checkSharedIds, checkSystems, checkWeapons } from './schema';
+import contractData from './contracts.json';
+import { checkChassis, checkContracts, checkSharedIds, checkSystems, checkWeapons } from './schema';
 import systemData from './systems.json';
 import weaponData from './weapons.json';
 
@@ -45,6 +46,7 @@ describe('the real content files', () => {
       ...checkSystems(systemData),
       ...checkSharedIds(weaponData, systemData),
       ...checkChassis(chassisData),
+      ...checkContracts(contractData),
     ]).toEqual([]);
   });
 });
@@ -99,6 +101,22 @@ describe('the content checker', () => {
   it('rejects a weapon that cannot fire at any range', () => {
     expect(checkWeapons([{ ...weapon, minRange: 600 }])).toEqual([
       'weapon "test-cannon": minRange 600 must be less than range 600',
+    ]);
+  });
+
+  it('rejects a chassis in the wrong weight class', () => {
+    expect(checkChassis([{ ...chassis, weightClass: 'light' }])).toEqual([
+      'chassis "test-frame": maxWeight 45000 is a medium mech, not "light"',
+    ]);
+    expect(checkChassis([{ ...chassis, maxWeight: 90000 }])[0]).toContain('too heavy for any class');
+  });
+
+  it('names the exact place in a contract', () => {
+    const [first] = structuredClone(contractData) as unknown[] as { enemy: { build: { equipment: { legs: unknown } } } }[];
+    if (!first) throw new Error('There are no contracts');
+    first.enemy.build.equipment.legs = ['Heat Sink'];
+    expect(checkContracts([first])).toEqual([
+      'contract "night-kiln": enemy.build.equipment.legs must be a list of ids, but is ["Heat Sink"]',
     ]);
   });
 
