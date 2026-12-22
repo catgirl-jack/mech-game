@@ -1,0 +1,27 @@
+# Decisions
+
+Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
+
+## 2026-12-22: Technology for version 1
+
+TypeScript, React, Vite, Vitest and Playwright, hosted on GitHub Pages. The game is mostly panels and numbers, needs no server, and can be hosted for free. One language covers the game, the tests and a later PvP server.
+
+## 2026-12-22: The engine is separate and repeatable
+
+Fights depend only on their inputs and a seed. That gives exact replays, automated balance tests and, later, a server that can check PvP results.
+
+## 2026-12-22: No limits on playtime
+
+An early draft reduced rewards after a set number of hours. The owner rejected it because it felt like stamina. Every hour now counts in full. The workshop, worth about three hours of play a day, keeps short sessions competitive. In a simple model, eight hours a day gives 2.75 times the progress of one.
+
+## 2026-12-22: Single-player first
+
+Version 1 proves that building and fighting is fun before accounts, PvP or companies exist. Browser saves can be edited, so they will never carry over into PvP.
+
+## 2026-12-22: Automatic combat with orders
+
+Players can be away while a fight happens, so depth comes from the build and the orders. Live commands should help only a little.
+
+## 2026-12-22: Licence is AGPL-3.0
+
+Anyone may use the code, but anyone hosting a modified version must share their source.
