@@ -72,21 +72,21 @@
           "head": [],
           "torso": [
             "mortar",
-            "mortar",
-            "heat-sink"
+            "mortar"
           ],
           "leftArm": [
-            "mortar",
-            "cutter"
+            "mortar"
           ],
           "rightArm": [
-            "scattergun"
+            "slug-cannon"
           ],
-          "legs": []
+          "legs": [
+            "heat-sink"
+          ]
         }
       },
       "orders": {
-        "range": 600,
+        "range": 550,
         "aim": "any",
         "heat": 100,
         "retreat": 0
@@ -173,7 +173,7 @@
   {
     "id": "gatehouse",
     "name": "The gatehouse",
-    "brief": "The company that owns the valley has sent its best. It wants you close, where its scatterguns and slug cannons do the most harm.",
+    "brief": "The company that owns the valley has sent its best. It wants you close, where its scatterguns and slug cannons do the most harm, and it has a long beam for anyone who runs.",
     "distance": 700,
     "weightLimit": 60000,
     "enemy": {
@@ -200,8 +200,7 @@
             "scattergun"
           ],
           "rightArm": [
-            "cutter",
-            "cutter",
+            "long-beam",
             "heat-sink",
             "heat-sink"
           ],

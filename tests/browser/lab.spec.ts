@@ -1,23 +1,31 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import weapons from '../../src/content/weapons.json' with { type: 'json' };
 
 test.beforeEach(async ({ page }) => {
   await page.goto('./');
 });
 
 const status = 'Ready to fight.';
+const slugCannon = weapons.find(({ id }) => id === 'slug-cannon');
+
+/** Reads the weight shown, so that these tests still pass when the balance changes. */
+async function shownWeight(page: Page) {
+  const text = await page.getByText(/^[\d,]+ of [\d,]+ kg/).innerText();
+  return Number(text.split(' ')[0]?.replace(/,/g, ''));
+}
 
 test('fitting parts updates the numbers, and says why a mech is not ready', async ({ page }) => {
   await expect(page.getByRole('status')).toContainText(status);
-  await expect(page.getByText('27,420 of 40,000 kg')).toBeVisible();
+  const before = await shownWeight(page);
 
   const torso = page.getByRole('region', { name: 'Torso' });
   await torso.getByLabel('Fit a part to torso').selectOption('slug-cannon');
-  await expect(page.getByText('33,420 of 40,000 kg')).toBeVisible();
+  expect(await shownWeight(page)).toBe(before + (slugCannon?.weight ?? NaN));
   await expect(torso.getByText('8 of 8 slots')).toBeVisible();
 
   await page.getByLabel('Fit a part to left arm').selectOption('slug-cannon');
   await page.getByLabel('Fit a part to right arm').selectOption('slug-cannon');
-  await expect(page.getByRole('status')).toContainText('Weight is over the limit by 5420');
+  await expect(page.getByRole('status')).toContainText(/Weight is over the limit by \d+: \d+ used, 40000 allowed/);
 
   await torso.getByRole('button', { name: 'Remove Slug cannon from torso' }).first().click();
   await expect(page.getByRole('status')).toContainText(status);

@@ -2,7 +2,7 @@
 
 A free browser game about building a mech, sending it to fight, seeing exactly why it won or lost, and rebuilding it.
 
-**Status:** early development, with nothing to play yet. Progress is tracked in the [milestones](https://github.com/catgirl-jack/mech-game/milestones).
+**[Play it here.](https://catgirl-jack.github.io/mech-game/)** It is an early version: five fights, three mechs and nothing saved yet. Progress is tracked in the [milestones](https://github.com/catgirl-jack/mech-game/milestones).
 
 "Mech Game" is a working title.
 
@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-`npm run check` runs every check except the browser tests. Those run with `npm run build && npm run test:browser`.
+`npm run check` runs every check except the browser tests. Those run with `npm run build && npm run test:browser`. `npm run balance` runs thousands of fights and prints how each weapon and contract is doing.
 
 ## Licence
 

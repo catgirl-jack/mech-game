@@ -2,6 +2,17 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-22: First balance changes
+
+`npm run balance` samples random mechs, has them fight each other, and searches for the best answer to each contract. Its first run led to these changes:
+
+- **Slug cannons** hit less hard, weigh more and run hotter. Four of them on a Drover had won 92% of equal-weight fights.
+- **Scattergun** accuracy went down slightly. **Cutters, rockets and mortars** got a little better or lighter.
+- **The Old Wall** swapped its scattergun and cutter for a slug cannon. The starting Drover had beaten it 97% of the time, and now wins 37%.
+- **The Gatehouse** gained a long beam. A light mech with two mortars had been able to back away and win every time.
+
+The best sampled mechs still win over 80% of equal-weight fights. Bringing that down to 60% is the goal of M2, not M1.
+
 ## 2026-12-22: How the report finds the cause of a loss
 
 It adds up all the damage a mech could have done if every weapon fired every round at its listed accuracy. Each point was either done or lost for a named reason, such as being out of range or shut down. The cause is the biggest gap between the two sides, counting firepower and armour as well.
