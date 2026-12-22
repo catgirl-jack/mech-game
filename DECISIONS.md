@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-22: Content uses whole numbers and real units
+
+Weight is in kilograms, range in metres and cost in credits. Whole numbers give the same result on every machine, and kilograms allow small differences between parts without fractions.
+
+Content is checked by our own short code instead of a library. The rules are simple, and the messages can name the exact entry and value that is wrong.
+
 ## 2026-12-22: Technology for version 1
 
 TypeScript, React, Vite, Vitest and Playwright, hosted on GitHub Pages. The game is mostly panels and numbers, needs no server, and can be hosted for free. One language covers the game, the tests and a later PvP server.

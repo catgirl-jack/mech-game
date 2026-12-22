@@ -1,0 +1,90 @@
+import { describe, expect, it } from 'vitest';
+import chassisData from './chassis.json';
+import { checkChassis, checkWeapons } from './schema';
+import weaponData from './weapons.json';
+
+const weapon = {
+  id: 'test-cannon',
+  name: 'Test Cannon',
+  type: 'ballistic',
+  weight: 4000,
+  space: 3,
+  heat: 4,
+  power: 2,
+  cost: 90000,
+  damage: 12,
+  range: 600,
+};
+const locations = { head: 1, torso: 10, leftArm: 6, rightArm: 6, legs: 4 };
+const chassis = {
+  id: 'test-frame',
+  name: 'Test Frame',
+  weightClass: 'medium',
+  maxWeight: 45000,
+  frameWeight: 9000,
+  power: 40,
+  cooling: 10,
+  cost: 1200000,
+  space: locations,
+  maxArmour: { head: 10, torso: 60, leftArm: 30, rightArm: 30, legs: 50 },
+};
+const without = (entry: object, field: string) =>
+  Object.fromEntries(Object.entries(entry).filter(([key]) => key !== field));
+
+describe('the real content files', () => {
+  it('are valid', () => {
+    expect([...checkWeapons(weaponData), ...checkChassis(chassisData)]).toEqual([]);
+  });
+});
+
+describe('the content checker', () => {
+  it('accepts valid entries', () => {
+    expect(checkWeapons([weapon, { ...weapon, id: 'other', name: 'Other' }])).toEqual([]);
+    expect(checkChassis([chassis])).toEqual([]);
+  });
+
+  it.each([
+    ['a negative value', { ...weapon, heat: -1 }, 'heat must be a whole number from 0 to 1000, but is -1'],
+    ['a fraction', { ...weapon, damage: 2.5 }, 'damage must be a whole number from 1 to 10000, but is 2.5'],
+    ['a number written as text', { ...weapon, weight: '4000' }, 'weight must be a whole number from 1 to 50000, but is "4000"'],
+    ['a missing value', without(weapon, 'range'), 'range must be a whole number from 1 to 5000, but is nothing'],
+    ['an unknown type', { ...weapon, type: 'magic' }, 'type must be one of energy, ballistic, missile, but is "magic"'],
+    ['a misspelt field', { ...weapon, wieght: 1 }, 'wieght is not a known field'],
+  ])('names the weapon and value for %s', (_name, entry, problem) => {
+    expect(checkWeapons([entry])).toEqual([`weapon "test-cannon": ${problem}`]);
+  });
+
+  it('checks each location of a chassis', () => {
+    expect(checkChassis([{ ...chassis, space: without(locations, 'legs') }])).toEqual([
+      'chassis "test-frame": space.legs must be a whole number from 0 to 40, but is nothing',
+    ]);
+    expect(checkChassis([{ ...chassis, space: 5 }])).toEqual([
+      'chassis "test-frame": space must be a group of values, but is 5',
+    ]);
+  });
+
+  it('rejects a frame that leaves no weight for equipment', () => {
+    expect(checkChassis([{ ...chassis, frameWeight: 45000 }])).toEqual([
+      'chassis "test-frame": frameWeight 45000 must be less than maxWeight 45000',
+    ]);
+  });
+
+  it('rejects repeated ids and names', () => {
+    expect(checkWeapons([weapon, weapon])).toEqual([
+      'weapon "test-cannon": id "test-cannon" is already used',
+      'weapon "test-cannon": name "Test Cannon" is already used',
+    ]);
+  });
+
+  it('treats names that differ only by capitals as the same', () => {
+    expect(checkWeapons([weapon, { ...weapon, id: 'other', name: 'TEST CANNON' }])).toEqual([
+      'weapon "other": name "TEST CANNON" is already used',
+    ]);
+  });
+
+  it('reports anything that is not an entry or a list', () => {
+    expect(checkWeapons({})).toEqual(['weapon: must be a list, but is {}']);
+    expect(checkWeapons([null])).toEqual(['weapon entry 1: must be a group of values, but is null']);
+    expect(checkWeapons([without(weapon, 'id')])[0]).toContain('weapon entry 1: id must be lowercase');
+  });
+});
