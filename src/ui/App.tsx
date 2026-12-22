@@ -9,6 +9,7 @@ import { Battle } from './battle/Battle';
 import { Contracts } from './battle/Contracts';
 import { catalogue, findChassis, startingBuild } from './lab/builds';
 import { MechLab } from './lab/MechLab';
+import { Report } from './battle/Report';
 
 const repository = 'https://github.com/catgirl-jack/mech-game';
 
@@ -22,10 +23,10 @@ export function App() {
   const [orders, setOrders] = useState<Orders>(DEFAULT_ORDERS);
   const [beaten, setBeaten] = useState<ReadonlySet<string>>(new Set());
   const [battle, setBattle] = useState<Fight | null>(null);
+  const [view, setView] = useState<'workshop' | 'replay' | 'report'>('workshop');
   const main = useRef<HTMLElement>(null);
 
   const build = builds[chassis] ?? startingBuild(chassis);
-  const inBattle = battle !== null;
 
   // Changing screen starts at the top, for eyes and for screen readers.
   const firstView = useRef(true);
@@ -36,9 +37,9 @@ export function App() {
     }
     window.scrollTo(0, 0);
     main.current?.focus();
-  }, [inBattle]);
+  }, [view]);
 
-  const startFight = () =>
+  const startFight = () => {
     setBattle(
       fight(
         {
@@ -50,9 +51,11 @@ export function App() {
         catalogue,
       ),
     );
+    setView('replay');
+  };
   const finish = () => {
     if (battle?.winner === 'player') setBeaten(new Set([...beaten, contract.id]));
-    setBattle(null);
+    setView('report');
   };
 
   return (
@@ -62,8 +65,15 @@ export function App() {
         <p>Early version. Nothing is saved yet.</p>
       </header>
       <main ref={main} tabIndex={-1}>
-        {battle ? (
+        {battle && view === 'replay' ? (
           <Battle fight={battle} onFinish={finish} />
+        ) : battle && view === 'report' ? (
+          <Report
+            fight={battle}
+            onWorkshop={() => setView('workshop')}
+            onAgain={startFight}
+            onReplay={() => setView('replay')}
+          />
         ) : (
           <>
             <Contracts contract={contract} beaten={beaten} onChoose={setContract} />
