@@ -2,6 +2,14 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-22: How orders work
+
+- **Range:** a mech walks to the distance it was ordered to fight at. Backing away is half speed, so it delays a mech that wants to be close but cannot hold it off forever. Otherwise, one kiting build would beat everything short-ranged.
+- **Speed** is the chassis's drive divided by the mech's weight. Unused weight is never wasted, because a lighter mech is faster and harder to hit.
+- **Heat:** the pilot fires whatever does the most for its heat first, and holds the rest to stay under the ordered level.
+- **Retreat:** getting away takes four rounds without firing. At first it depended on outrunning the enemy, but two mechs of equal speed could then never part, which made the order useless.
+- A mech with no weapons withdraws. If it cannot walk either, it surrenders.
+
 ## 2026-12-22: How heat works
 
 Heat carries over between rounds. From half its limit a mech aims 10% worse. Going over the limit shuts it down: it cannot move or fire and is 25% easier to hit, until it cools to 40% of its limit. Every chassis has some cooling, so a shutdown always ends.

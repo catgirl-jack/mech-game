@@ -56,6 +56,8 @@ export interface Chassis {
   cooling: number;
   /** Going over this shuts the mech down. */
   heatLimit: number;
+  /** Engine strength, in tonne-metres a round. Divide it by the mech's weight to get its speed. */
+  drive: number;
   cost: number;
   /** Space for equipment in each location. */
   space: Record<Location, number>;
@@ -134,6 +136,7 @@ const chassisShape: Record<keyof Chassis, Check | Shape> = {
   power: whole(1, 10_000),
   cooling: whole(1, 1_000),
   heatLimit: whole(10, 1_000),
+  drive: whole(1, 100_000),
   cost: whole(0, 100_000_000),
   space: perLocation(0, 40),
   maxArmour: perLocation(1, 10_000),
