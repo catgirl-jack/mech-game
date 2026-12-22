@@ -2,6 +2,14 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-22: How hits and damage work
+
+- The chance to hit starts from the weapon's accuracy. Range, the target's speed, aiming and heat add to it or take away, and every step is shown.
+- It is always from 5% to 95%, so nothing is certain and nothing is hopeless.
+- A hit takes armour, then structure. Losing an arm loses everything in it. Damage left over carries on into the torso, so stripping limbs is never wasted.
+- A mech is out when it loses its torso or its head. The head is hit only 4% of the time, so lucky shots happen but rarely decide a fight.
+- Aiming costs 12% accuracy, and half the hits then land where intended.
+
 ## 2026-12-22: Four limits are hard, and heat is a choice
 
 A mech cannot go over its weight, power, space or armour limits. It can carry weapons that make more heat than it can cool. Running hot is a risk the player takes in a fight, not a mistake to block in the mech lab.
