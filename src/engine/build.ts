@@ -37,6 +37,8 @@ export interface BuildReport {
   heat: Stat;
   /** Heat removed each round. Heat may be higher than this, but the mech will then warm up. */
   cooling: Stat;
+  /** How far it can move in a round. */
+  speed: Stat;
   cost: Stat;
 }
 
@@ -112,13 +114,15 @@ export function checkBuild(build: Build, catalogue: Catalogue): BuildResult {
     points > 0 ? [{ label: 'Armour', value: points * each, working: `${points} points × ${each} ${unit}` }] : [];
   const fromChassis = (value: number): StatPart => ({ label: chassis.name, value });
 
+  const weight = total('Weight', 'kg', [
+    { label: `${chassis.name} frame`, value: chassis.frameWeight },
+    ...armourPart(ARMOUR_WEIGHT, 'kg'),
+    ...itemParts(all, (item) => item.weight),
+  ]);
+
   const report: BuildReport = {
     weight: {
-      used: total('Weight', 'kg', [
-        { label: `${chassis.name} frame`, value: chassis.frameWeight },
-        ...armourPart(ARMOUR_WEIGHT, 'kg'),
-        ...itemParts(all, (item) => item.weight),
-      ]),
+      used: weight,
       limit: total('Weight limit', 'kg', [fromChassis(chassis.maxWeight)]),
     },
     power: {
@@ -140,6 +144,13 @@ export function checkBuild(build: Build, catalogue: Catalogue): BuildResult {
     cooling: total('Cooling', 'heat a round', [
       fromChassis(chassis.cooling),
       ...itemParts(systems, (item) => (item as System).cooling),
+    ]),
+    speed: total('Speed', 'm a round', [
+      {
+        label: chassis.name,
+        value: Math.floor((chassis.drive * 1000) / weight.value),
+        working: `${chassis.drive} tonne-metres ÷ ${weight.value} kg`,
+      },
     ]),
     cost: total('Cost', 'credits', [
       { label: `${chassis.name} chassis`, value: chassis.cost },

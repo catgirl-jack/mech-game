@@ -12,6 +12,7 @@ const frame: Chassis = {
   power: 10,
   cooling: 5,
   heatLimit: 40,
+  drive: 2_000,
   cost: 100_000,
   space: { head: 1, torso: 6, leftArm: 4, rightArm: 4, legs: 2 },
   maxArmour: { head: 10, torso: 50, leftArm: 25, rightArm: 25, legs: 40 },
@@ -51,9 +52,9 @@ const report = (build: Build) => {
   if (!result.report) throw new Error(result.problems.join());
   return result.report;
 };
-const everyStat = ({ weight, power, space, armour, heat, cooling, cost }: BuildReport): Stat[] => [
+const everyStat = ({ weight, power, space, armour, heat, cooling, speed, cost }: BuildReport): Stat[] => [
   ...[weight, power, ...Object.values(space), ...Object.values(armour)].flatMap(({ used, limit }) => [used, limit]),
-  ...[heat, cooling, cost],
+  ...[heat, cooling, speed, cost],
 ];
 
 describe('a legal build', () => {
@@ -67,6 +68,14 @@ describe('a legal build', () => {
     expect(cooling.value).toBe(5 + 2 * 2);
     expect(cost.value).toBe(100_000 + 115 * 500 + 2 * 40_000 + 2 * 2_000);
     expect(space.torso.used.value).toBe(2);
+  });
+
+  it('is faster when it is lighter', () => {
+    expect(explain(report(plain).speed)).toBe(
+      'Speed: 130 (Test Frame, 2000 tonne-metres ÷ 15300 kg) = 130 m a round',
+    );
+    const stripped = fitted({}, { head: 0, torso: 0, leftArm: 0, rightArm: 0, legs: 0 });
+    expect(report(stripped).speed.value).toBe(153);
   });
 
   it('shows the working for every stat, and the parts always match the total', () => {
