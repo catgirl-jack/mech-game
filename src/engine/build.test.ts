@@ -11,6 +11,7 @@ const frame: Chassis = {
   frameWeight: 6_000,
   power: 10,
   cooling: 5,
+  heatLimit: 40,
   cost: 100_000,
   space: { head: 1, torso: 6, leftArm: 4, rightArm: 4, legs: 2 },
   maxArmour: { head: 10, torso: 50, leftArm: 25, rightArm: 25, legs: 40 },
