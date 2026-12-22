@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-22: How heat works
+
+Heat carries over between rounds. From half its limit a mech aims 10% worse. Going over the limit shuts it down: it cannot move or fire and is 25% easier to hit, until it cools to 40% of its limit. Every chassis has some cooling, so a shutdown always ends.
+
+Heat never damages the mech. Being helpless for a round or two is punishment enough, and it is easy to see in a report.
+
 ## 2026-12-22: How hits and damage work
 
 - The chance to hit starts from the weapon's accuracy. Range, the target's speed, aiming and heat add to it or take away, and every step is shown.

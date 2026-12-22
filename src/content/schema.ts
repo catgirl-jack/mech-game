@@ -54,6 +54,8 @@ export interface Chassis {
   frameWeight: number;
   power: number;
   cooling: number;
+  /** Going over this shuts the mech down. */
+  heatLimit: number;
   cost: number;
   /** Space for equipment in each location. */
   space: Record<Location, number>;
@@ -130,7 +132,8 @@ const chassisShape: Record<keyof Chassis, Check | Shape> = {
   maxWeight: whole(1, 200_000),
   frameWeight: whole(1, 200_000),
   power: whole(1, 10_000),
-  cooling: whole(0, 1_000),
+  cooling: whole(1, 1_000),
+  heatLimit: whole(10, 1_000),
   cost: whole(0, 100_000_000),
   space: perLocation(0, 40),
   maxArmour: perLocation(1, 10_000),
