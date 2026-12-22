@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "heat-sink",
+    "name": "Heat sink",
+    "weight": 1000,
+    "space": 1,
+    "cooling": 3,
+    "power": 0,
+    "cost": 30000
+  },
+  {
+    "id": "generator",
+    "name": "Generator",
+    "weight": 1500,
+    "space": 1,
+    "cooling": 0,
+    "power": 8,
+    "cost": 60000
+  }
+]

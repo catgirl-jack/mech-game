@@ -1,0 +1,219 @@
+[
+  {
+    "id": "night-kiln",
+    "name": "Night kiln",
+    "brief": "A foundry guard carries more cutters than it can cool. It hits very hard at first. Watch what it does once it gets hot.",
+    "distance": 600,
+    "weightLimit": 40000,
+    "enemy": {
+      "name": "Kiln",
+      "build": {
+        "chassis": "drover",
+        "armour": {
+          "head": 22,
+          "torso": 90,
+          "leftArm": 44,
+          "rightArm": 44,
+          "legs": 64
+        },
+        "equipment": {
+          "head": [],
+          "torso": [
+            "cutter",
+            "cutter",
+            "generator",
+            "generator",
+            "heat-sink",
+            "heat-sink"
+          ],
+          "leftArm": [
+            "cutter",
+            "cutter",
+            "cutter",
+            "heat-sink"
+          ],
+          "rightArm": [
+            "cutter",
+            "cutter",
+            "cutter",
+            "heat-sink"
+          ],
+          "legs": [
+            "heat-sink"
+          ]
+        }
+      },
+      "orders": {
+        "range": 150,
+        "aim": "any",
+        "heat": 150,
+        "retreat": 0
+      }
+    }
+  },
+  {
+    "id": "old-wall",
+    "name": "The old wall",
+    "brief": "An ancient siege mech guards a dry reservoir. It is slow and wrapped in armour, and its mortars are clumsy up close.",
+    "distance": 900,
+    "weightLimit": 40000,
+    "enemy": {
+      "name": "Old Wall",
+      "build": {
+        "chassis": "drover",
+        "armour": {
+          "head": 22,
+          "torso": 90,
+          "leftArm": 44,
+          "rightArm": 44,
+          "legs": 70
+        },
+        "equipment": {
+          "head": [],
+          "torso": [
+            "mortar",
+            "mortar",
+            "heat-sink"
+          ],
+          "leftArm": [
+            "mortar",
+            "cutter"
+          ],
+          "rightArm": [
+            "scattergun"
+          ],
+          "legs": []
+        }
+      },
+      "orders": {
+        "range": 600,
+        "aim": "any",
+        "heat": 100,
+        "retreat": 0
+      }
+    }
+  },
+  {
+    "id": "scrap-dogs",
+    "name": "Scrap dogs",
+    "brief": "A stripped-down raider has been chasing haulers off the salt road. It is quick, and it wants to be close enough to touch you.",
+    "distance": 600,
+    "weightLimit": 20000,
+    "enemy": {
+      "name": "Salt Dog",
+      "build": {
+        "chassis": "tinker",
+        "armour": {
+          "head": 16,
+          "torso": 40,
+          "leftArm": 20,
+          "rightArm": 20,
+          "legs": 32
+        },
+        "equipment": {
+          "head": [],
+          "torso": [],
+          "leftArm": [
+            "scattergun"
+          ],
+          "rightArm": [
+            "scattergun"
+          ],
+          "legs": []
+        }
+      },
+      "orders": {
+        "range": 60,
+        "aim": "any",
+        "heat": 100,
+        "retreat": 0
+      }
+    }
+  },
+  {
+    "id": "toll-tower",
+    "name": "The toll tower",
+    "brief": "Someone has parked a mech on the ridge and is charging for the pass. It shoots from a very long way off and backs away from trouble.",
+    "distance": 900,
+    "weightLimit": 20000,
+    "enemy": {
+      "name": "Toll Keeper",
+      "build": {
+        "chassis": "tinker",
+        "armour": {
+          "head": 16,
+          "torso": 40,
+          "leftArm": 16,
+          "rightArm": 16,
+          "legs": 26
+        },
+        "equipment": {
+          "head": [],
+          "torso": [
+            "long-beam",
+            "generator",
+            "heat-sink"
+          ],
+          "leftArm": [
+            "long-beam",
+            "heat-sink"
+          ],
+          "rightArm": [],
+          "legs": []
+        }
+      },
+      "orders": {
+        "range": 800,
+        "aim": "any",
+        "heat": 100,
+        "retreat": 0
+      }
+    }
+  },
+  {
+    "id": "gatehouse",
+    "name": "The gatehouse",
+    "brief": "The company that owns the valley has sent its best. It wants you close, where its scatterguns and slug cannons do the most harm.",
+    "distance": 700,
+    "weightLimit": 60000,
+    "enemy": {
+      "name": "Gatehouse",
+      "build": {
+        "chassis": "millstone",
+        "armour": {
+          "head": 26,
+          "torso": 120,
+          "leftArm": 56,
+          "rightArm": 56,
+          "legs": 90
+        },
+        "equipment": {
+          "head": [],
+          "torso": [
+            "slug-cannon",
+            "slug-cannon",
+            "heat-sink",
+            "heat-sink"
+          ],
+          "leftArm": [
+            "scattergun",
+            "scattergun"
+          ],
+          "rightArm": [
+            "cutter",
+            "cutter",
+            "heat-sink",
+            "heat-sink"
+          ],
+          "legs": []
+        }
+      },
+      "orders": {
+        "range": 120,
+        "aim": "any",
+        "heat": 100,
+        "retreat": 0
+      }
+    }
+  }
+]

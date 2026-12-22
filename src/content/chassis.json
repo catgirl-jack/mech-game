@@ -1,1 +1,101 @@
-[]
+[
+  {
+    "id": "tinker",
+    "name": "Tinker",
+    "weightClass": "light",
+    "maxWeight": 20000,
+    "frameWeight": 5000,
+    "power": 12,
+    "cooling": 9,
+    "heatLimit": 30,
+    "drive": 3600,
+    "cost": 900000,
+    "space": {
+      "head": 1,
+      "torso": 5,
+      "leftArm": 4,
+      "rightArm": 4,
+      "legs": 2
+    },
+    "maxArmour": {
+      "head": 18,
+      "torso": 50,
+      "leftArm": 24,
+      "rightArm": 24,
+      "legs": 40
+    },
+    "structure": {
+      "head": 12,
+      "torso": 28,
+      "leftArm": 14,
+      "rightArm": 14,
+      "legs": 22
+    }
+  },
+  {
+    "id": "drover",
+    "name": "Drover",
+    "weightClass": "medium",
+    "maxWeight": 40000,
+    "frameWeight": 11000,
+    "power": 20,
+    "cooling": 12,
+    "heatLimit": 40,
+    "drive": 5200,
+    "cost": 2100000,
+    "space": {
+      "head": 1,
+      "torso": 8,
+      "leftArm": 6,
+      "rightArm": 6,
+      "legs": 3
+    },
+    "maxArmour": {
+      "head": 22,
+      "torso": 90,
+      "leftArm": 44,
+      "rightArm": 44,
+      "legs": 70
+    },
+    "structure": {
+      "head": 14,
+      "torso": 44,
+      "leftArm": 22,
+      "rightArm": 22,
+      "legs": 34
+    }
+  },
+  {
+    "id": "millstone",
+    "name": "Millstone",
+    "weightClass": "heavy",
+    "maxWeight": 60000,
+    "frameWeight": 18000,
+    "power": 28,
+    "cooling": 15,
+    "heatLimit": 50,
+    "drive": 5700,
+    "cost": 3800000,
+    "space": {
+      "head": 1,
+      "torso": 12,
+      "leftArm": 8,
+      "rightArm": 8,
+      "legs": 4
+    },
+    "maxArmour": {
+      "head": 26,
+      "torso": 130,
+      "leftArm": 64,
+      "rightArm": 64,
+      "legs": 100
+    },
+    "structure": {
+      "head": 16,
+      "torso": 60,
+      "leftArm": 30,
+      "rightArm": 30,
+      "legs": 46
+    }
+  }
+]

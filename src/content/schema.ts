@@ -67,6 +67,28 @@ export interface Chassis {
   structure: Record<Location, number>;
 }
 
+/** A fight on offer: who is waiting, how far away, and how heavy a mech may be sent. */
+export interface Contract {
+  id: string;
+  name: string;
+  brief: string;
+  distance: number;
+  /** The heaviest chassis allowed, by its weight limit. */
+  weightLimit: number;
+  enemy: {
+    name: string;
+    build: { chassis: string; armour: Record<Location, number>; equipment: Record<Location, readonly string[]> };
+    orders: { range: number; aim: 'any' | 'torso' | 'arms' | 'legs'; heat: number; retreat: number };
+  };
+}
+
+/** The heaviest a finished mech may be in each class. */
+export const CLASS_LIMITS: Record<(typeof WEIGHT_CLASSES)[number], number> = {
+  light: 25_000,
+  medium: 45_000,
+  heavy: 75_000,
+};
+
 /** Returns what is wrong with a value, or null if it is fine. */
 type Check = (value: unknown) => string | null;
 
@@ -95,6 +117,16 @@ const name: Check = (value) =>
   typeof value === 'string' && value.trim() === value && value.length > 0 && value.length <= 40
     ? null
     : `must be 1 to 40 characters with no spaces at the ends, but is ${show(value)}`;
+
+const text: Check = (value) =>
+  typeof value === 'string' && value.trim() === value && value.length > 0 && value.length <= 300
+    ? null
+    : `must be 1 to 300 characters with no spaces at the ends, but is ${show(value)}`;
+
+const idList: Check = (value) =>
+  Array.isArray(value) && value.every((entry) => id(entry) === null)
+    ? null
+    : `must be a list of ids, but is ${show(value)}`;
 
 const perLocation = (min: number, max: number) =>
   Object.fromEntries(LOCATIONS.map((location) => [location, whole(min, max)]));
@@ -141,6 +173,29 @@ const chassisShape: Record<keyof Chassis, Check | Shape> = {
   space: perLocation(0, 40),
   maxArmour: perLocation(1, 10_000),
   structure: perLocation(1, 10_000),
+};
+
+// The engine's own rules decide whether the enemy's build and orders are legal. Tests run those on every contract.
+const contractShape: Record<keyof Contract, Check | Shape> = {
+  id,
+  name,
+  brief: text,
+  distance: whole(20, 999),
+  weightLimit: whole(1, 200_000),
+  enemy: {
+    name,
+    build: {
+      chassis: id,
+      armour: perLocation(0, 10_000),
+      equipment: Object.fromEntries(LOCATIONS.map((location) => [location, idList])),
+    },
+    orders: {
+      range: whole(1, 5_000),
+      aim: oneOf(['any', 'torso', 'arms', 'legs']),
+      heat: whole(1, 1_000),
+      retreat: whole(0, 100),
+    },
+  },
 };
 
 function checkShape(value: Record<string, unknown>, shape: Shape, path: string): string[] {
@@ -204,11 +259,21 @@ export const checkSystems = (list: unknown) =>
 
 /** Returns every problem in a list of chassis. An empty result means they are all valid. */
 export const checkChassis = (list: unknown) =>
-  checkList('chassis', list, chassisShape, ({ frameWeight, maxWeight }) =>
-    (frameWeight as number) < (maxWeight as number)
-      ? []
-      : [`frameWeight ${show(frameWeight)} must be less than maxWeight ${show(maxWeight)}`],
-  );
+  checkList('chassis', list, chassisShape, ({ frameWeight, maxWeight, weightClass }) => {
+    const found: string[] = [];
+    if ((frameWeight as number) >= (maxWeight as number)) {
+      found.push(`frameWeight ${show(frameWeight)} must be less than maxWeight ${show(maxWeight)}`);
+    }
+    // The heaviest mech that still fits decides the class, so a "light" chassis can never outweigh a medium one.
+    const fits = WEIGHT_CLASSES.find((name) => (maxWeight as number) <= CLASS_LIMITS[name]);
+    if (fits !== weightClass) {
+      found.push(`maxWeight ${show(maxWeight)} is ${fits ? `a ${fits} mech` : 'too heavy for any class'}, not ${show(weightClass)}`);
+    }
+    return found;
+  });
+
+/** Returns every problem in a list of contracts. An empty result means they are all valid. */
+export const checkContracts = (list: unknown) => checkList('contract', list, contractShape, () => []);
 
 /** Weapons and systems are fitted to a mech by id, so an id must not mean one of each. */
 export function checkSharedIds(weapons: unknown, systems: unknown): string[] {

@@ -2,6 +2,16 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-22: The first mechs, weapons and enemies
+
+- **Setting:** scrapyards, salt roads and company-owned valleys. Mechs are named after working people and working things (Tinker, Drover, Millstone), because they are tools first and weapons second.
+- **Contracts set a weight limit.** Otherwise the heaviest mech would always be the right choice.
+- **Each enemy has a weakness its description hints at.** The Night Kiln overheats, and the Old Wall cannot aim up close.
+- **Head armour was raised** after one slug could destroy a light mech's head outright. That had been deciding up to a quarter of some fights.
+- A test keeps one winning mech for each enemy, and checks that none of the five beats everything.
+
+The easiest two contracts are meant to be forgiving: about half of random sensible mechs beat the first one, against 7% for the last.
+
 ## 2026-12-22: How orders work
 
 - **Range:** a mech walks to the distance it was ordered to fight at. Backing away is half speed, so it delays a mech that wants to be close but cannot hold it off forever. Otherwise, one kiting build would beat everything short-ranged.
