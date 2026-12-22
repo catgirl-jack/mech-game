@@ -1,31 +1,492 @@
+/* A workshop service sheet: galvanised steel, printed paper and three machine enamels. */
 :root {
-  color-scheme: dark;
-  background: #14171a;
-  color: #e8e6e1;
-  font: 1.0625rem/1.6 system-ui, sans-serif;
+  --zinc: #ced6d4;
+  --sheet: #f2f5f2;
+  --line: #9aa8a8;
+  --ink: #15262e;
+  --quiet: #46585f;
+  --teal: #17606a;
+  --oxide: #9c3320;
+  --yellow: #e8b71d;
+
+  color-scheme: light;
+  background: var(--zinc);
+  color: var(--ink);
+  font: 1rem/1.45 Barlow, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
 }
 
-main {
-  max-width: 38rem;
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
+h1,
+h2,
+h3,
+p,
+ul,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Barlow Condensed', Barlow, sans-serif;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
 h1 {
-  margin: 0 0 1rem;
-  font-size: 2.25rem;
-  line-height: 1.2;
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.625rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+ul {
+  list-style: none;
 }
 
 a {
-  color: #f2a33a;
+  color: var(--teal);
 }
 
-a:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
+.quiet {
+  color: var(--quiet);
+}
+
+small {
+  display: block;
+  font-size: 0.875rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Page */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding: 0.875rem clamp(1rem, 3vw, 2rem);
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+main,
+footer {
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+footer {
+  padding-top: 0;
+}
+
+/* Controls */
+
+button,
+select {
+  min-height: 2.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--sheet);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button {
+  padding: 0 1rem;
+  font-weight: 600;
+}
+
+button.plain {
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+button.main {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #fff;
+}
+
+button:disabled {
+  border-color: var(--line);
+  background: none;
+  color: var(--quiet);
+  cursor: not-allowed;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.choices label {
+  position: relative;
+  cursor: pointer;
+}
+
+.choices input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choices span {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.choices input:checked + span {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+.choices input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 0.5rem;
+}
+
+.slider b {
+  font-weight: 600;
+}
+
+.slider input,
+.slider small {
+  grid-column: 1 / -1;
+}
+
+.slider input {
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 0.375rem;
+}
+
+/* Mech diagram */
+
+.mech {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 auto;
+}
+
+.mech-base {
+  fill: var(--sheet);
+}
+
+.mech-level {
+  fill: #8fb3b3;
+}
+
+.mech-edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.bare .mech-level {
+  fill: var(--yellow);
+}
+
+.bare .mech-edge {
+  stroke-dasharray: 5 3;
+}
+
+.mech-hatch {
+  fill: var(--oxide);
+}
+
+.gone .mech-edge {
+  stroke: var(--oxide);
+}
+
+.mech text {
+  fill: var(--ink);
+  font: 600 13px Barlow, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Mech lab */
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.bench > h2 {
+  margin-bottom: 0.75rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(13rem, 1.25fr) 1fr;
+  grid-template-areas:
+    'head mech torso'
+    'leftArm mech rightArm'
+    '. legs .';
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.layout figure {
+  grid-area: mech;
+  align-self: center;
+  text-align: center;
+}
+
+.location {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  background: var(--sheet);
+  border-top: 3px solid var(--ink);
+}
+
+.at-head {
+  grid-area: head;
+}
+.at-torso {
+  grid-area: torso;
+}
+.at-leftArm {
+  grid-area: leftArm;
+}
+.at-rightArm {
+  grid-area: rightArm;
+}
+.at-legs {
+  grid-area: legs;
+}
+
+.location header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.location select {
+  width: 100%;
+  min-width: 0;
+  padding: 0 0.5rem;
+}
+
+.fitted li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.fitted button {
+  min-height: 2.5rem;
+}
+
+.side {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.verdict {
+  padding: 0.875rem;
+  background: var(--sheet);
+  border-left: 6px solid var(--teal);
+}
+
+.verdict:has(.not-ready) {
+  border-color: var(--oxide);
+}
+
+.ready,
+.not-ready {
+  font-weight: 600;
+}
+
+.over,
+.over .total-value,
+.not-ready {
+  color: var(--oxide);
+}
+
+.totals > p {
+  margin-bottom: 0.5rem;
+}
+
+.total {
+  padding: 0.25rem 0 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.working summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.25rem;
+  cursor: pointer;
+}
+
+.working summary::-webkit-details-marker {
+  display: none;
+}
+
+.total-name {
+  text-decoration: underline dotted var(--line);
+  text-underline-offset: 4px;
+}
+
+.total-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+.working table {
+  margin: 0.25rem 0 0.5rem;
+  background: var(--sheet);
+  font-size: 0.9375rem;
+}
+
+.bar {
+  height: 0.5rem;
+  background: var(--sheet);
+  border: 1px solid var(--ink);
+}
+
+.bar div {
+  height: 100%;
+  background: var(--teal);
+}
+
+.over .bar div {
+  background: repeating-linear-gradient(45deg, var(--oxide) 0 4px, var(--sheet) 4px 7px);
+}
+
+.orders {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: 0.5rem;
+  text-align: left;
+  color: var(--quiet);
+}
+
+th,
+td {
+  padding: 0.375rem 0.5rem;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+  text-align: right;
+  vertical-align: top;
+}
+
+th:first-child {
+  text-align: left;
+}
+
+thead th {
+  color: var(--quiet);
+}
+
+.sum th,
+.sum td {
+  border-top: 2px solid var(--ink);
+  font-weight: 600;
+}
+
+.parts-list > summary {
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scroller {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  background: var(--sheet);
+}
+
+.scroller th,
+.scroller td {
+  white-space: nowrap;
+}
+
+@media (max-width: 68rem) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 44rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'mech' 'head' 'torso' 'leftArm' 'rightArm' 'legs';
+  }
+
+  .chassis label,
+  .chassis span {
+    width: 100%;
+  }
 }

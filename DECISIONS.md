@@ -2,6 +2,14 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-22: The game looks like a workshop service sheet
+
+Galvanised grey, printed paper and three machine enamels: teal for working, yellow for exposed and oxide red for lost or over a limit. The player is an engineer first, and dark screens with one glowing accent are what most games in this genre already use.
+
+One drawing of the mech is shared by the lab, the replay and the report, so players learn to read it once. Colour is never the only signal: parts also show numbers, dashes and hatching.
+
+The type is Barlow, under the Open Font Licence, and is hosted with the game.
+
 ## 2026-12-22: The first mechs, weapons and enemies
 
 - **Setting:** scrapyards, salt roads and company-owned valleys. Mechs are named after working people and working things (Tinker, Drover, Millstone), because they are tools first and weapons second.

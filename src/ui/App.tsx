@@ -1,17 +1,35 @@
+import { useState } from 'react';
+import type { Build } from '../engine/build';
+import { DEFAULT_ORDERS, type Orders } from '../engine/orders';
+import { startingBuild } from './lab/builds';
+import { MechLab } from './lab/MechLab';
+
 const repository = 'https://github.com/catgirl-jack/mech-game';
 
 export function App() {
+  const [chassis, setChassis] = useState('drover');
+  /** Each chassis keeps its own build, so switching back and forth loses nothing. */
+  const [builds, setBuilds] = useState<Record<string, Build>>({});
+  const [orders, setOrders] = useState<Orders>(DEFAULT_ORDERS);
+
   return (
-    <main>
-      <h1>Mech Game</h1>
-      <p>Build a mech. Send it to fight. See exactly why it won or lost, then rebuild it.</p>
-      <p>
-        There is nothing to play yet. The first playable version will let you build a mech, fight and read the full
-        battle report.
-      </p>
-      <p>
-        <a href={`${repository}/milestones`}>Follow progress on GitHub</a>
-      </p>
-    </main>
+    <>
+      <header className="masthead">
+        <h1>Mech Game</h1>
+        <p>Early version. Nothing is saved yet.</p>
+      </header>
+      <main>
+        <MechLab
+          build={builds[chassis] ?? startingBuild(chassis)}
+          orders={orders}
+          onChassis={setChassis}
+          onBuild={(build) => setBuilds({ ...builds, [build.chassis]: build })}
+          onOrders={setOrders}
+        />
+      </main>
+      <footer className="quiet">
+        <a href={repository}>Source code and progress</a>
+      </footer>
+    </>
   );
 }
