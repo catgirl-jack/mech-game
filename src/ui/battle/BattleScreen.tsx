@@ -242,6 +242,23 @@ export function BattleScreen({ start, onOver, onLeave }: Props) {
       .filter((enemy) => canSee(battle.field, enemy, there))
       .map((enemy) => ({ name: enemy.name, cover: coverFrom(battle.field, enemy, there) }));
   }, [aimed, battle, mech]);
+  /** The best shot at each enemy from there, with the action points that would be left. */
+  const chances = useMemo(() => {
+    if (!aimed) return [];
+    const left = mech.actions - aimed.actions;
+    const there: Mech = { ...mech, at: aimed.at };
+    const guns = mounted(mech, catalogue).filter(({ key, weapon }) => !mech.fired.includes(key) && weapon.actions <= left);
+    return sideOf(battle, 'enemy').flatMap((enemy) => {
+      const best = Math.max(
+        0,
+        ...guns.map(({ weapon }) => {
+          const odds = prospect(battle, there, enemy, weapon, 'any');
+          return typeof odds === 'string' ? 0 : odds.chance.value;
+        }),
+      );
+      return best > 0 ? [`${enemy.name} ${best}%`] : [];
+    });
+  }, [aimed, battle, mech]);
 
   useEffect(() => {
     if (!stage) return;
@@ -273,7 +290,8 @@ export function BattleScreen({ start, onOver, onLeave }: Props) {
     if (aimed) {
       const cost = `${plural(aimed.path.length, 'tile')}, ${plural(aimed.actions, 'action point')}.`;
       const seen = threats.map(({ name, cover }) => (cover.hidden > 0 ? `${name} (${cover.hidden}% hidden)` : `${name} (in the open)`));
-      return `${cost} ${seen.length > 0 ? `Seen by ${seen.join(', ')}.` : 'Out of sight.'}${touched ? ' Tap again to go.' : ''}`;
+      const shots = chances.length > 0 ? ` You could then hit ${chances.join(', ')}.` : '';
+      return `${cost}${shots} ${seen.length > 0 ? `Seen by ${seen.join(', ')}.` : 'Out of sight.'}${touched ? ' Tap again to go.' : ''}`;
     }
     if (mech.actions === 0) return `${mech.name} has no action points left.`;
     return `One action point carries ${mech.name} ${plural(strideOf(mech), 'tile')}. Choose a tile to move, or an enemy to shoot at.`;

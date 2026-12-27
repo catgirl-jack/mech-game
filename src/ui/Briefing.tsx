@@ -42,7 +42,7 @@ export function Briefing({ mission, squad, onChange, onRefit, onStart }: Props) 
   return (
     <div className="briefing">
       <section className="mission" aria-labelledby="mission-name">
-        <img src={`${import.meta.env.BASE_URL}art/fields/${mission.field}/preview.webp`} width="1200" height="675" alt="A flooded, overgrown street at dusk, with neon signs reflected in the water" />
+        <img src={`${import.meta.env.BASE_URL}art/fields/${mission.field}/preview.webp`} width="1200" height="675" alt="A flooded, overgrown street at night, with neon signs reflected in the water" />
         <div className="mission-words">
           <h2 id="mission-name">{mission.name}</h2>
           <p>{mission.brief}</p>
