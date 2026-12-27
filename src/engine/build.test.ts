@@ -32,6 +32,7 @@ const cannon: Weapon = {
   accuracy: 70,
   minRange: 0,
   range: 500,
+  battle: { damage: 10, shots: 1, accuracy: 75, minRange: 0, range: 12, actions: 2, indirect: false },
 };
 const sink: System = { id: 'sink', name: 'Heat Sink', weight: 500, space: 1, cooling: 2, power: 0, cost: 2_000 };
 const generator: System = { ...sink, id: 'generator', name: 'Generator', cooling: 0, power: 5 };

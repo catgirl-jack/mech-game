@@ -1,0 +1,35 @@
+[
+  {
+    "id": "first-light",
+    "name": "First light",
+    "field": "low-tide-row",
+    "weightLimit": 100000,
+    "brief": "Three salvagers have taken Low Tide Row and are stopping the food boats. Clear them out.",
+    "enemy": [
+      {
+        "name": "Magpie",
+        "build": {
+          "chassis": "tinker",
+          "armour": { "head": 8, "torso": 26, "leftArm": 12, "rightArm": 12, "legs": 20 },
+          "equipment": { "head": [], "torso": ["cutter"], "leftArm": ["scattergun"], "rightArm": ["cutter"], "legs": [] }
+        }
+      },
+      {
+        "name": "Foreman",
+        "build": {
+          "chassis": "drover",
+          "armour": { "head": 12, "torso": 48, "leftArm": 24, "rightArm": 24, "legs": 36 },
+          "equipment": { "head": [], "torso": ["heat-sink"], "leftArm": ["cutter"], "rightArm": ["slug-cannon"], "legs": [] }
+        }
+      },
+      {
+        "name": "Lamplighter",
+        "build": {
+          "chassis": "tinker",
+          "armour": { "head": 8, "torso": 26, "leftArm": 12, "rightArm": 12, "legs": 20 },
+          "equipment": { "head": [], "torso": ["heat-sink"], "leftArm": [], "rightArm": ["rocket-rack", "cutter"], "legs": [] }
+        }
+      }
+    ]
+  }
+]

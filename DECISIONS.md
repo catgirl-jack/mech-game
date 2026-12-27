@@ -2,6 +2,19 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-27: How the battlefield works
+
+- **Six action points a turn.** One carries a mech 2 to 4 tiles, depending on its speed, and weapons cost 1 to 3. A small number can be planned in your head.
+- **Cover is worked out from real heights.** A line runs from the shooter's eye over whatever is in the way, and the share of the target it hides comes straight off the chance to hit. A small mech ducks, so a car hides it far better than a medium one. No tile needs a hand-written cover value.
+- **Sight always works both ways.** If they can shoot you, you can shoot them.
+- **A mech turns to face the last thing it shot at, or the closest enemy it can see after walking.** Hits are likelier from the side, and likelier still from behind, so splitting up around an enemy pays off without a separate order for turning.
+- **Walking makes a mech harder to hit** until its next turn.
+- **Shallow water is slow to cross but cools a mech faster.**
+- **Every attack has its own dice.** Moving first or taking a move back never changes a roll, so undo cannot be used to fish for luck.
+- **A side loses when nobody on it can shoot.** That avoids chasing a harmless mech around the map.
+- **The computer uses the same orders and odds as the player.** It weighs the damage it could do from each spot against the damage it might take.
+- **Missions have a weight limit for the squad.** Otherwise two large mechs would always be the best answer.
+
 ## 2026-12-27: Art style, mech sizes and regions
 
 The owner chose these after seeing samples of each.

@@ -17,6 +17,7 @@ const weapon: Weapon = {
   accuracy: 70,
   minRange: 100,
   range: 600,
+  battle: { damage: 10, shots: 1, accuracy: 75, minRange: 0, range: 12, actions: 2, indirect: false },
 };
 const shot: Shot = { weapon, distance: 300, aim: 'any', targetSpeed: 0, targetShutDown: false, hot: false };
 const chance = (change: Partial<Shot>) => hitChance({ ...shot, ...change })?.value;

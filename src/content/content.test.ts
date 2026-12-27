@@ -19,6 +19,7 @@ const weapon = {
   accuracy: 70,
   minRange: 0,
   range: 600,
+  battle: { damage: 10, shots: 1, accuracy: 75, minRange: 0, range: 12, actions: 2, indirect: false },
 };
 const locations = { head: 1, torso: 10, leftArm: 6, rightArm: 6, legs: 4 };
 const chassis = {
