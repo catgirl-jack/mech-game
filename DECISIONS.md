@@ -23,6 +23,8 @@ Ideas for regions, not yet promised:
 
 A pack of 9-foot suits sharing one tile is a possible later enemy.
 
+Many regions also suit the long-term aim of a shared, always-running war over territory. See [the plan](docs/PLAN.md#long-term-direction-a-living-war). It does not change what version 1 contains.
+
 ## 2026-12-27: The game becomes turn-based tactics
 
 After M1, the owner chose to move from automatic duels to a 2D isometric tactics game with incremental elements, in the spirit of Front Mission. This replaces "Automatic combat with orders" and "Fights run in rounds, and both sides act at once" below.

@@ -19,6 +19,18 @@ M2 is the real test of the idea. If it is not fun, combat changes before anythin
 
 Later milestones are broken into issues only once the one before them is approved. PvP, companies and subscriptions get their own discovery phase after M7.
 
+## Long-term direction: a living war
+
+The owner's long-term aim is a shared war that never stops. Large groups fight for control of territory across a world of many regions, and the front line moves with what players do. This is well after version 1, needs servers and accounts, and gets its own discovery phase and approval.
+
+Three choices now keep that door open at little cost:
+
+- **The war zone is a map of linked territories.** Each belongs to a region and has neighbours. Version 1 uses the same map with one player and computer-run factions.
+- **Every battle can be replayed from its squads, orders and seed.** A server can then check a result instead of trusting a player's browser.
+- **Taking a territory is a result of battles, not a special case.** Later, many players' battles can count towards the same territory.
+
+Questions for that phase: how to stop a group losing ground only because its members were asleep, how to keep outnumbered sides in the fight, and how turn-based battles add up to one front. The rules in `GOALS.md` still apply, including no pay to win and no pressure tricks.
+
 ## What carries over from the duels
 
 | Part | What happens to it |
