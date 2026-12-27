@@ -2,6 +2,29 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-27: Art style, mech sizes and regions
+
+The owner chose these after seeing samples of each.
+
+- **Fine pixel art with real light.** Woodblock, ink comic and screenprint styles were tried and rejected. So were larger pixels, which made the mechs look out of focus, and speckled light edges, which looked grainy. [The art guide](docs/ART.md) has the rules.
+- **Three playable sizes.** S was first planned at 9' 2". At that height it was easy to lose in a fight and its damage was hard to read, so it is 12' 6". It is still a suit that somebody wears.
+- **XL machines are bosses only.** Building one would cost far more than a squad could ever earn.
+- **Size is a trade, not a ladder.** S gets full cover from cars and low walls and fits through gaps. L is stronger, but takes four tiles and needs a building to hide behind. The balance rule in `GOALS.md` applies to sizes too.
+- **Many regions, one war.** Each region should change how a fight is played, not only how it looks. The megacity comes first, because height, cover and reflections all matter there.
+
+Ideas for regions, not yet promised:
+
+| Region | What it could change |
+| --- | --- |
+| Overgrown megacity | Height, collapsing cover, narrow streets that stop an L |
+| Frozen tundra | Cold air cools mechs faster, but open ground and thin ice punish heavy ones |
+| Desert canyons | Heat builds faster, and dust hides distant targets |
+| Border towns | Balanced ground with farms, bridges and rail yards |
+
+A pack of 9-foot suits sharing one tile is a possible later enemy.
+
+Many regions also suit the long-term aim of a shared, always-running war over territory. See [the plan](docs/PLAN.md#long-term-direction-a-living-war). It does not change what version 1 contains.
+
 ## 2026-12-27: The game becomes turn-based tactics
 
 After M1, the owner chose to move from automatic duels to a 2D isometric tactics game with incremental elements, in the spirit of Front Mission. This replaces "Automatic combat with orders" and "Fights run in rounds, and both sides act at once" below.
