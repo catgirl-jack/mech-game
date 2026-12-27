@@ -14,7 +14,7 @@ export const SIDE_BONUS = 8;
 export const REAR_BONUS = 18;
 export const BLIND_PENALTY = 20;
 export const MAX_DODGE = 15;
-export const SIZE_CHANGE = { light: -15, medium: 0, heavy: 12 } as const;
+export const SIZE_CHANGE = { light: -15, medium: 0, heavy: 15 } as const;
 
 /** Eight directions, clockwise on the map, starting with +x. */
 export const DIRECTIONS: readonly Point[] = [

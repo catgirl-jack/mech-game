@@ -15,7 +15,7 @@ Newest first. Each entry says what was decided and why. To reverse one, add a ne
 - **Movement was cut by almost half after trying it.** A medium mech could cross half the map in a turn, so position hardly mattered.
 - **The starting Tinker carries a long beam.** With short-range guns it had to stand next to bigger mechs, and it lost.
 
-With the computer on both sides, each allowed pair of starting mechs wins First light between 37% and 60% of the time.
+With the computer on both sides, each allowed pair of starting mechs wins First light between 39% and 60% of the time.
 
 Known gaps: mechs always show the same guns, whatever is fitted. Closer zoom enlarges the same picture.
 
