@@ -107,7 +107,7 @@ export class Stage {
     this.canvas.width = Math.max(1, Math.round(this.canvas.clientWidth * density));
     this.canvas.height = Math.max(1, Math.round(this.canvas.clientHeight * density));
     if (first) {
-      const comfortable = Math.ceil((30 * density) / 48);
+      const comfortable = Math.round((38 * density) / 48);
       this.view = { ...this.view, zoom: Math.max(this.fitZoom, comfortable) };
       this.centre(WIDTH / 2, HEIGHT / 2 + 10);
     }
