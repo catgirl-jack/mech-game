@@ -6,15 +6,15 @@ import { standingHeight, type Point } from './field';
 import { canSee, coverFrom, distance, middle, type Cover } from './sight';
 import { sideOf, type Battle, type Mech } from './state';
 
-export const FAR_PENALTY = 30;
+export const FAR_PENALTY = 20;
 export const CLOSE_PENALTY = 30;
 export const HEIGHT_BONUS = 10;
 export const HEIGHT_STEP = 10;
 export const SIDE_BONUS = 8;
 export const REAR_BONUS = 18;
 export const BLIND_PENALTY = 20;
-export const MAX_DODGE = 20;
-export const SIZE_CHANGE = { light: -15, medium: 0, heavy: 8 } as const;
+export const MAX_DODGE = 15;
+export const SIZE_CHANGE = { light: -15, medium: 0, heavy: 12 } as const;
 
 /** Eight directions, clockwise on the map, starting with +x. */
 export const DIRECTIONS: readonly Point[] = [
@@ -83,7 +83,7 @@ export function landing(target: Mech, aim: Aim): Record<Location, number> {
 /** Everything a player should know before firing. Returns the reason instead if the shot cannot be taken. */
 export function prospect(battle: Battle, shooter: Mech, target: Mech, weapon: Weapon, aim: Aim): Prospect | Refusal {
   const { field } = battle;
-  const { accuracy, range: reach, minRange, shots, damage, indirect } = weapon.battle;
+  const { accuracy, range: reach, minRange, shots, damage, indirect } = weapon;
   const range = distance(shooter, target);
   if (range > reach) return 'too far';
   const seen = canSee(field, shooter, target);
@@ -111,7 +111,7 @@ export function prospect(battle: Battle, shooter: Mech, target: Mech, weapon: We
   if (arc !== 'front') add(arc === 'side' ? 'From the side' : 'From behind', arc === 'side' ? SIDE_BONUS : REAR_BONUS);
   add(target.sizeClass === 'light' ? 'Small target' : 'Large target', SIZE_CHANGE[target.sizeClass]);
   if (target.shutDown) add('Target shut down', STILL_BONUS);
-  else if (target.moved > 0) add('Target moved', -Math.min(MAX_DODGE, 2 * target.moved), `${target.moved} tiles`);
+  else if (target.moved > 0) add('Target moved', -Math.min(MAX_DODGE, Math.floor((3 * target.moved) / 2)), `${target.moved} tiles`);
   if (aim !== 'any') add('Aimed shot', -AIM_PENALTY);
   if (isHot(shooter.heat, shooter.stats.heatLimit)) add('Running hot', -HOT_PENALTY);
 

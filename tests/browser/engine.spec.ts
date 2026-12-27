@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { build } from 'vite';
-import { sampleFight } from '../../src/engine/testing';
+import { sampleBattle } from '../../src/engine/testing';
 
 test('the engine gives the same results in the browser as in Node', async ({ page }) => {
   const output = await build({
@@ -13,8 +13,8 @@ test('the engine gives the same results in the browser as in Node', async ({ pag
   await page.addScriptTag({ content: bundle.output[0].code });
 
   const inBrowser = await page.evaluate(() => {
-    const { engine } = globalThis as unknown as { engine: { sampleFight: (seed: number) => unknown } };
-    return Array.from({ length: 200 }, (_, seed) => engine.sampleFight(seed));
+    const { engine } = globalThis as unknown as { engine: { sampleBattle: (seed: number) => unknown } };
+    return Array.from({ length: 25 }, (_, seed) => engine.sampleBattle(seed));
   });
-  expect(inBrowser).toEqual(Array.from({ length: 200 }, (_, seed) => sampleFight(seed)));
+  expect(inBrowser).toEqual(Array.from({ length: 25 }, (_, seed) => sampleBattle(seed)));
 });

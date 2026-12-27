@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import chassisData from './chassis.json';
-import contractData from './contracts.json';
-import { checkChassis, checkContracts, checkSharedIds, checkSystems, checkWeapons } from './schema';
+import missionData from './missions.json';
+import { checkChassis, checkMissions, checkSharedIds, checkSystems, checkWeapons } from './schema';
 import systemData from './systems.json';
 import weaponData from './weapons.json';
 
@@ -18,8 +18,9 @@ const weapon = {
   shots: 1,
   accuracy: 70,
   minRange: 0,
-  range: 600,
-  battle: { damage: 10, shots: 1, accuracy: 75, minRange: 0, range: 12, actions: 2, indirect: false },
+  range: 12,
+  actions: 2,
+  indirect: false,
 };
 const locations = { head: 1, torso: 10, leftArm: 6, rightArm: 6, legs: 4 };
 const chassis = {
@@ -47,7 +48,7 @@ describe('the real content files', () => {
       ...checkSystems(systemData),
       ...checkSharedIds(weaponData, systemData),
       ...checkChassis(chassisData),
-      ...checkContracts(contractData),
+      ...checkMissions(missionData),
     ]).toEqual([]);
   });
 });
@@ -62,7 +63,7 @@ describe('the content checker', () => {
     ['a negative value', { ...weapon, heat: -1 }, 'heat must be a whole number from 0 to 1000, but is -1'],
     ['a fraction', { ...weapon, damage: 2.5 }, 'damage must be a whole number from 1 to 10000, but is 2.5'],
     ['a number written as text', { ...weapon, weight: '4000' }, 'weight must be a whole number from 1 to 50000, but is "4000"'],
-    ['a missing value', without(weapon, 'range'), 'range must be a whole number from 1 to 5000, but is nothing'],
+    ['a missing value', without(weapon, 'range'), 'range must be a whole number from 1 to 40, but is nothing'],
     ['an unknown type', { ...weapon, type: 'magic' }, 'type must be one of energy, ballistic, missile, but is "magic"'],
     ['a misspelt field', { ...weapon, wieght: 1 }, 'wieght is not a known field'],
   ])('names the weapon and value for %s', (_name, entry, problem) => {
@@ -100,8 +101,8 @@ describe('the content checker', () => {
   });
 
   it('rejects a weapon that cannot fire at any range', () => {
-    expect(checkWeapons([{ ...weapon, minRange: 600 }])).toEqual([
-      'weapon "test-cannon": minRange 600 must be less than range 600',
+    expect(checkWeapons([{ ...weapon, minRange: 12 }])).toEqual([
+      'weapon "test-cannon": minRange 12 must be less than range 12',
     ]);
   });
 
@@ -112,12 +113,12 @@ describe('the content checker', () => {
     expect(checkChassis([{ ...chassis, maxWeight: 90000 }])[0]).toContain('too heavy for any class');
   });
 
-  it('names the exact place in a contract', () => {
-    const [first] = structuredClone(contractData) as unknown[] as { enemy: { build: { equipment: { legs: unknown } } } }[];
-    if (!first) throw new Error('There are no contracts');
-    first.enemy.build.equipment.legs = ['Heat Sink'];
-    expect(checkContracts([first])).toEqual([
-      'contract "night-kiln": enemy.build.equipment.legs must be a list of ids, but is ["Heat Sink"]',
+  it('names the exact place in a mission', () => {
+    const [first] = structuredClone(missionData) as unknown[] as { enemy: { build: { equipment: { legs: unknown } } }[] }[];
+    if (!first?.enemy[0]) throw new Error('There are no missions');
+    first.enemy[0].build.equipment.legs = ['Heat Sink'];
+    expect(checkMissions([first])).toEqual([
+      'mission "first-light": enemy has problems: 1 build.equipment.legs must be a list of ids, but is ["Heat Sink"]',
     ]);
   });
 

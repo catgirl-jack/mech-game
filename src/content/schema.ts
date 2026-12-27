@@ -1,7 +1,7 @@
 /**
  * The shape of the game's content, and the checks every entry must pass.
  *
- * Units: weight in kilograms, range in metres, cost in credits. Everything is a whole number, so that
+ * Units: weight in kilograms, range in tiles, cost in credits. Everything is a whole number, so that
  * results are identical on every machine.
  */
 
@@ -22,7 +22,7 @@ export interface Weapon {
   cost: number;
   /** Damage done by each shot that hits. */
   damage: number;
-  /** Shots fired each round. Each one rolls to hit by itself. */
+  /** Shots each time it fires. Each one rolls to hit by itself. */
   shots: number;
   /** The chance to hit, as a percentage, before anything else is counted. */
   accuracy: number;
@@ -30,20 +30,10 @@ export interface Weapon {
   minRange: number;
   /** It cannot fire further than this. */
   range: number;
-  /** How it works on the battlefield. The fields above are for the duels, and go when the duels do. */
-  battle: {
-    /** Damage done by each shot that hits. */
-    damage: number;
-    shots: number;
-    accuracy: number;
-    /** Reach in tiles. Closer than `minRange`, the weapon is hard to aim. */
-    minRange: number;
-    range: number;
-    /** Action points needed to fire it. */
-    actions: number;
-    /** It drops shots from above, so it needs no clear line and ignores cover. */
-    indirect: boolean;
-  };
+  /** Action points needed to fire it. */
+  actions: number;
+  /** It drops shots from above, so it needs no clear line and ignores cover. */
+  indirect: boolean;
 }
 
 /** Equipment that is not a weapon, such as a heat sink or an extra generator. */
@@ -52,7 +42,7 @@ export interface System {
   name: string;
   weight: number;
   space: number;
-  /** Heat removed each round. */
+  /** Heat removed each turn. */
   cooling: number;
   /** Power it adds. */
   power: number;
@@ -70,7 +60,7 @@ export interface Chassis {
   cooling: number;
   /** Going over this shuts the mech down. */
   heatLimit: number;
-  /** Engine strength, in tonne-metres a round. Divide it by the mech's weight to get its speed. */
+  /** Engine strength. Shared out over the mech's weight, it decides how far one action point carries it. */
   drive: number;
   cost: number;
   /** Space for equipment in each location. */
@@ -79,21 +69,6 @@ export interface Chassis {
   maxArmour: Record<Location, number>;
   /** The damage each location can take once its armour is gone. */
   structure: Record<Location, number>;
-}
-
-/** A fight on offer: who is waiting, how far away, and how heavy a mech may be sent. */
-export interface Contract {
-  id: string;
-  name: string;
-  brief: string;
-  distance: number;
-  /** The heaviest chassis allowed, by its weight limit. */
-  weightLimit: number;
-  enemy: {
-    name: string;
-    build: { chassis: string; armour: Record<Location, number>; equipment: Record<Location, readonly string[]> };
-    orders: { range: number; aim: 'any' | 'torso' | 'arms' | 'legs'; heat: number; retreat: number };
-  };
 }
 
 /** The heaviest a finished mech may be in each class. */
@@ -159,17 +134,10 @@ const weaponShape: Record<keyof Weapon, Check | Shape> = {
   damage: whole(1, 10_000),
   shots: whole(1, 20),
   accuracy: whole(5, 95),
-  minRange: whole(0, 5_000),
-  range: whole(1, 5_000),
-  battle: {
-    damage: whole(1, 1_000),
-    shots: whole(1, 20),
-    accuracy: whole(5, 95),
-    minRange: whole(0, 40),
-    range: whole(1, 40),
-    actions: whole(1, 6),
-    indirect: (value) => (typeof value === 'boolean' ? null : `must be true or false, but is ${show(value)}`),
-  },
+  minRange: whole(0, 40),
+  range: whole(1, 40),
+  actions: whole(1, 6),
+  indirect: (value) => (typeof value === 'boolean' ? null : `must be true or false, but is ${show(value)}`),
 };
 
 const systemShape: Record<keyof System, Check | Shape> = {
@@ -196,29 +164,6 @@ const chassisShape: Record<keyof Chassis, Check | Shape> = {
   space: perLocation(0, 40),
   maxArmour: perLocation(1, 10_000),
   structure: perLocation(1, 10_000),
-};
-
-// The engine's own rules decide whether the enemy's build and orders are legal. Tests run those on every contract.
-const contractShape: Record<keyof Contract, Check | Shape> = {
-  id,
-  name,
-  brief: text,
-  distance: whole(20, 999),
-  weightLimit: whole(1, 200_000),
-  enemy: {
-    name,
-    build: {
-      chassis: id,
-      armour: perLocation(0, 10_000),
-      equipment: Object.fromEntries(LOCATIONS.map((location) => [location, idList])),
-    },
-    orders: {
-      range: whole(1, 5_000),
-      aim: oneOf(['any', 'torso', 'arms', 'legs']),
-      heat: whole(1, 1_000),
-      retreat: whole(0, 100),
-    },
-  },
 };
 
 function checkShape(value: Record<string, unknown>, shape: Shape, path: string): string[] {
@@ -294,9 +239,6 @@ export const checkChassis = (list: unknown) =>
     }
     return found;
   });
-
-/** Returns every problem in a list of contracts. An empty result means they are all valid. */
-export const checkContracts = (list: unknown) => checkList('contract', list, contractShape, () => []);
 
 /** Weapons and systems are fitted to a mech by id, so an id must not mean one of each. */
 export function checkSharedIds(weapons: unknown, systems: unknown): string[] {

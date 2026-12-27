@@ -9,6 +9,7 @@ import { arcOf, directionTo, landing, prospect } from './attack';
 import { giveOrder, movesFor, replay, startBattle, strideOf, type Entrant, type Setup } from './battle';
 import { readField, reachable, standingHeight, type Field, type FieldPlan } from './field';
 import { canSee, coverFrom, distance, type Body } from './sight';
+import { summarise, type Entry } from './summary';
 import { ACTIONS, findMech, MAX_ROUNDS, mounted, VENT, WATER_COOLING, type Battle, type Mech, type Order } from './state';
 
 const plan = (tiles: string[], heights?: string[], starts?: FieldPlan['starts']): FieldPlan => ({
@@ -163,7 +164,7 @@ describe('the odds of a shot', () => {
 
   it('are worse against a mech that walked, unless it has shut down', () => {
     const battle = change(begin(field), 'enemy-1', { facing: 4, moved: 4 });
-    expect(labels(battle)['Target moved']).toBe(-8);
+    expect(labels(battle)['Target moved']).toBe(-6);
     const still = labels(change(battle, 'enemy-1', { shutDown: true }));
     expect(still['Target moved']).toBeUndefined();
     expect(still['Target shut down']).toBe(25);
@@ -229,7 +230,7 @@ describe('orders', () => {
 
   it('let an indirect weapon fire over a house only if a teammate can see', () => {
     const walled = readField(plan(['...H......', '..........'], undefined, { player: [{ x: 0, y: 0 }, { x: 4, y: 1 }], enemy: [{ x: 8, y: 0 }] }));
-    const lob = { ...catalogue, weapons: catalogue.weapons.map((w) => (w.id === 'cannon' ? { ...w, battle: { ...w.battle, indirect: true } } : w)) };
+    const lob = { ...catalogue, weapons: catalogue.weapons.map((w) => (w.id === 'cannon' ? { ...w, indirect: true } : w)) };
     const squad = (count: number) =>
       startBattle({ field: walled, seed: 1, player: Array.from({ length: count }, () => entrant(gun)), enemy: [entrant(gun)] }, lob);
     expect(reason(squad(1), fire())).toMatch('no clear line');
@@ -348,4 +349,33 @@ describe('the computer pilot', () => {
     }).filter(Boolean).length;
     expect(wins).toBeGreaterThanOrEqual(19);
   }, 60_000);
+});
+
+describe('the report', () => {
+  const mission = missions[0] as (typeof missions)[number];
+  const field = fields.find(({ id }) => id === mission.field) as Field;
+  const start = startBattle({ field, seed: 11, player: mission.enemy.slice(0, 2), enemy: mission.enemy }, { chassis, systems, weapons });
+  const entries: Entry[] = [];
+  let battle = start;
+  while (!battle.winner) {
+    const steps = playTurn(battle);
+    entries.push(...steps);
+    battle = steps.at(-1)?.battle ?? battle;
+  }
+  const summary = summarise(start, entries);
+
+  it('accounts for every point of damage on both sides', () => {
+    const sum = (side: 'player' | 'enemy', field: 'dealt' | 'taken') =>
+      summary.mechs.filter((entry) => entry.side === side).reduce((total, entry) => total + entry[field], 0);
+    expect(sum('player', 'dealt')).toBe(sum('enemy', 'taken'));
+    expect(sum('enemy', 'dealt')).toBe(sum('player', 'taken'));
+    expect(summary.luck.dealt).toBe(sum('player', 'dealt'));
+    expect(sum('player', 'dealt')).toBeGreaterThan(0);
+  });
+
+  it('names the winner, a turning point, and gives advice only after a loss', () => {
+    expect(summary.winner).toBe(battle.winner);
+    expect(summary.turning?.round).toBeGreaterThan(0);
+    expect(summary.advice === null).toBe(summary.winner === 'player');
+  });
 });

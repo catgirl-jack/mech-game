@@ -3,6 +3,7 @@ import weapons from '../../src/content/weapons.json' with { type: 'json' };
 
 test.beforeEach(async ({ page }) => {
   await page.goto('./');
+  await page.getByRole('button', { name: 'Refit Drover' }).click();
 });
 
 const status = 'Ready to fight.';
@@ -34,34 +35,31 @@ test('fitting parts updates the numbers, and says why a mech is not ready', asyn
 });
 
 test('every total shows its working', async ({ page }) => {
-  for (const name of ['Weight', 'Power', 'Heat, firing everything', 'Cooling', 'Speed', 'Cost']) {
+  for (const name of ['Weight', 'Power', 'Heat, firing everything', 'Cooling', 'Stride', 'Cost']) {
     const summary = page.locator('.working summary').filter({ has: page.getByText(name, { exact: true }) });
     await summary.click();
     await expect(summary.locator('xpath=..').getByRole('table')).toBeVisible();
   }
 });
 
-test('each chassis keeps its own build', async ({ page }) => {
+test('a refit is kept for the briefing, and can be put back', async ({ page }) => {
   await page.getByRole('button', { name: 'Remove Rocket rack from right arm' }).click();
-  await page.getByText('Millstone', { exact: true }).click();
-  await expect(page.getByRole('img', { name: /^Millstone/ })).toBeVisible();
-  await page.getByText('Drover', { exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Remove Rocket rack from right arm' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect(page.getByRole('article', { name: 'Mech 1' })).not.toContainText('Rocket rack');
+  await page.getByRole('button', { name: 'Refit Drover' }).click();
+  await page.getByRole('button', { name: 'Put back the standard fit' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Rocket rack from right arm' })).toBeVisible();
 });
 
 test('a mech can be built with only the keyboard', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Phones have no keyboard to test');
-  await page.getByRole('radio', { name: /Drover/ }).focus();
-  await page.keyboard.press('ArrowLeft');
-  await expect(page.getByRole('radio', { name: /Tinker/ })).toBeChecked();
-
   await page.getByRole('slider', { name: 'Head armour' }).focus();
   await page.keyboard.press('Home');
-  await expect(page.getByRole('region', { name: 'Head' })).toContainText('0 of 18');
+  await expect(page.getByRole('region', { name: 'Head' })).toContainText('0 of 22');
 
-  await page.getByRole('button', { name: 'Remove Cutter from torso' }).focus();
+  await page.getByRole('button', { name: 'Remove Slug cannon from torso' }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: 'Remove Cutter from torso' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Remove Slug cannon from torso' })).toHaveCount(0);
 });
 
 test('nothing runs off the side of a small phone', async ({ page }) => {

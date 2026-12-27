@@ -1,7 +1,8 @@
 import type { Chassis, System, Weapon } from '../content/schema';
-import type { Build, Catalogue } from './build';
-import { fight, type Fighter } from './fight';
-import { DEFAULT_ORDERS, type Orders } from './orders';
+import { playOut } from './battle/ai';
+import { startBattle, type Entrant } from './battle/battle';
+import { readField } from './battle/field';
+import type { Catalogue } from './build';
 
 /** Made-up parts for tests, so that changing the real content never breaks a test of the rules. */
 const chassis: Chassis = {
@@ -31,8 +32,9 @@ const weapon = (change: Partial<Weapon> & { id: string }): Weapon => ({
   shots: 1,
   accuracy: 75,
   minRange: 0,
-  range: 600,
-  battle: { damage: 10, shots: 1, accuracy: 75, minRange: 0, range: 12, actions: 2, indirect: false },
+  range: 12,
+  actions: 2,
+  indirect: false,
   ...change,
 });
 const system = (change: Partial<System> & { id: string }): System => ({
@@ -50,37 +52,36 @@ export const testCatalogue: Catalogue = {
   weapons: [
     weapon({ id: 'cannon' }),
     weapon({ id: 'laser', heat: 15, power: 5, damage: 14 }),
-    weapon({ id: 'rockets', damage: 3, shots: 6, minRange: 200, range: 800 }),
-    weapon({ id: 'shotgun', damage: 4, shots: 5, range: 150 }),
+    weapon({ id: 'rockets', damage: 3, shots: 6, minRange: 4, range: 16 }),
+    weapon({ id: 'shotgun', damage: 4, shots: 5, range: 4 }),
     weapon({ id: 'popgun', damage: 1, heat: 0 }),
   ],
   systems: [system({ id: 'sink', cooling: 3 }), system({ id: 'generator', power: 5 })],
 };
 
-export function testFighter(
-  equipment: Partial<Build['equipment']>,
-  orders: Partial<Orders> = {},
-  armour: Partial<Build['armour']> = {},
-): Fighter {
-  return {
-    name: 'Tester',
+/** Two varied squads on a field with height, water and cover. */
+const field = readField({
+  id: 'yard',
+  name: 'Yard',
+  brief: 'For tests',
+  tiles: ['..........', '..C..H..~.', '....K...~.', '.W......~.', '..........', '..........'],
+  heights: ['0000000000', '0000000000', '0000000000', '0000011000', '0000022000', '0000000000'],
+  starts: { player: [{ x: 0, y: 5 }, { x: 2, y: 5 }], enemy: [{ x: 7, y: 0 }, { x: 9, y: 0 }] },
+});
+const squad = (...arms: string[]): Entrant[] =>
+  arms.map((arm) => ({
+    name: `Mech with ${arm}`,
     build: {
       chassis: 'frame',
-      armour: { head: 10, torso: 60, leftArm: 30, rightArm: 30, legs: 40, ...armour },
-      equipment: { head: [], torso: [], leftArm: [], rightArm: [], legs: [], ...equipment },
+      armour: { head: 10, torso: 60, leftArm: 30, rightArm: 30, legs: 40 },
+      equipment: { head: [], torso: ['laser', 'sink'], leftArm: ['cannon'], rightArm: [arm], legs: [] },
     },
-    orders: { ...DEFAULT_ORDERS, ...orders },
-  };
-}
+  }));
 
-/** A varied fight that uses every kind of roll. Tests compare it between machines. */
-export const sampleFight = (seed: number) =>
-  fight(
-    {
-      seed,
-      distance: 700,
-      player: testFighter({ torso: ['sink', 'laser'], leftArm: ['cannon'], rightArm: ['rockets'] }, { heat: 150 }),
-      enemy: testFighter({ torso: ['laser'], leftArm: ['shotgun'], rightArm: ['cannon'] }, { range: 100, aim: 'legs' }),
-    },
-    testCatalogue,
+/** A whole battle played by the computer, using every kind of roll. Tests compare it between machines. */
+export function sampleBattle(seed: number) {
+  const { mechs, round, winner, attacks } = playOut(
+    startBattle({ field, seed, player: squad('rockets', 'shotgun'), enemy: squad('cannon', 'rockets') }, testCatalogue),
   );
+  return { mechs, round, winner, attacks };
+}

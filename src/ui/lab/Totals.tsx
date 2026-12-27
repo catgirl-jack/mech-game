@@ -32,24 +32,24 @@ export function Totals({ report }: { report: BuildReport }) {
       <div className="total">
         <Working stat={heat}>
           <span className="total-name">Heat, firing everything</span>
-          <span className="total-value">{number(heat.value)} a round</span>
+          <span className="total-value">{number(heat.value)} a turn</span>
         </Working>
       </div>
       <div className="total">
         <Working stat={cooling}>
           <span className="total-name">Cooling</span>
-          <span className="total-value">{number(cooling.value)} a round</span>
+          <span className="total-value">{number(cooling.value)} a turn</span>
         </Working>
         <p className="quiet">
           {extra > 0
-            ? `Firing everything warms this mech by ${extra} a round.`
+            ? `Firing everything warms this mech by ${extra} a turn.`
             : 'This mech can fire everything and stay cool.'}
         </p>
       </div>
       <div className="total">
         <Working stat={speed}>
-          <span className="total-name">Speed</span>
-          <span className="total-value">{number(speed.value)} m a round</span>
+          <span className="total-name">Stride</span>
+          <span className="total-value">{quantity(speed.value, 'tiles')} per action point</span>
         </Working>
       </div>
       <div className="total">

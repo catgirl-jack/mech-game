@@ -41,7 +41,7 @@ Questions for that phase: how to stop a group losing ground only because its mem
 | Battle report | Kept, and widened to a squad |
 | Balance run | Kept, with the computer playing whole squads |
 | Orders | Become the instructions for patrols |
-| The one-on-one fight and its replay | Replaced by the battlefield. The live site keeps the duels until M2 is ready |
+| The one-on-one fight and its replay | Replaced by the battlefield, and removed |
 
 ## How the parts fit together
 

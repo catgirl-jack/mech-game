@@ -15,7 +15,6 @@ import {
   mounted,
   otherSide,
   sideOf,
-  SPEED_PER_TILE,
   standing,
   VENT,
   WATER_COOLING,
@@ -89,7 +88,7 @@ export function startBattle({ field, seed, player, enemy }: Setup, catalogue: Ca
         stats: {
           heatLimit: chassis.heatLimit,
           cooling: report.cooling.value,
-          stride: Math.max(1, Math.floor(report.speed.value / SPEED_PER_TILE)),
+          stride: report.speed.value,
         },
       };
     });
@@ -170,7 +169,7 @@ export function giveOrder(battle: Battle, order: Order): Outcome {
   if (!gun) return refuse('That weapon is gone.');
   const { weapon } = gun;
   if (mech.fired.includes(key)) return refuse(`${weapon.name} has already fired this turn.`);
-  if (mech.actions < weapon.battle.actions) return refuse(`${weapon.name} needs ${weapon.battle.actions} action points.`);
+  if (mech.actions < weapon.actions) return refuse(`${weapon.name} needs ${weapon.actions} action points.`);
   const odds = prospect(battle, mech, target, weapon, order.aim);
   if (odds === 'too far') return refuse('The target is out of range.');
   if (odds === 'no clear line') return refuse('There is no clear line to the target.');
@@ -191,7 +190,7 @@ export function giveOrder(battle: Battle, order: Order): Outcome {
     ...m,
     facing: directionTo(m, target),
     heat: m.heat + weapon.heat,
-    actions: m.actions - weapon.battle.actions,
+    actions: m.actions - weapon.actions,
     fired: [...m.fired, key],
   }));
   next = { ...update(next, target.id, (m) => ({ ...m, condition })), attacks: battle.attacks + 1 };

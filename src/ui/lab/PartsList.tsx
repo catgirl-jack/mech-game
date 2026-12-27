@@ -12,9 +12,10 @@ export function PartsList() {
             <tr>
               <th scope="col">Name</th>
               <th scope="col">Damage</th>
-              <th scope="col">Shots a round</th>
+              <th scope="col">Shots</th>
               <th scope="col">Accuracy</th>
-              <th scope="col">Range</th>
+              <th scope="col">Reach</th>
+              <th scope="col">Action points</th>
               <th scope="col">Heat</th>
               <th scope="col">Power</th>
               <th scope="col">Slots</th>
@@ -30,8 +31,9 @@ export function PartsList() {
                 <td>{weapon.accuracy}%</td>
                 <td>
                   {weapon.minRange > 0 ? `${weapon.minRange} to ` : 'up to '}
-                  {weapon.range} m
+                  {weapon.range} tiles
                 </td>
+                <td>{weapon.actions}</td>
                 <td>{weapon.heat}</td>
                 <td>{weapon.power}</td>
                 <td>{weapon.space}</td>
