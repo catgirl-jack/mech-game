@@ -2,6 +2,23 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-27: The first playable battle
+
+- **The field is drawn once and lit live.** Colour, direction and depth are stored, and the browser works out light, shadow and reflections. A test scene took 4 ms a frame on the owner's phone, against the 16.7 ms that smooth motion allows.
+- **Shadows from buildings use a map of heights, and shadows from mechs use the picture.** Using only the picture gave jagged edges and streaks of light.
+- **The picture is made from the same map as the rules.** They cannot disagree.
+- **A mech behind a building shows as a flat shape.** The view also turns, but nobody should have to turn it to find an enemy.
+- **Before a move, the game says who will see the mech there and how much cover it has.** On a touch screen the first tap shows this and the second tap moves.
+- **Moves can be taken back until something rolls dice.** Nothing is hidden on this map, so a move reveals nothing.
+- **The report shows where action points went.** That replaces the duels' count of possible damage, because in a battle the player decides how to spend each turn.
+- **The duels are gone**, with their contracts, automatic orders and replay.
+- **Movement was cut by almost half after trying it.** A medium mech could cross half the map in a turn, so position hardly mattered.
+- **The starting Tinker carries a long beam.** With short-range guns it had to stand next to bigger mechs, and it lost.
+
+With the computer on both sides, each allowed pair of starting mechs wins First light between 39% and 60% of the time.
+
+Known gaps: mechs always show the same guns, whatever is fitted. Closer zoom enlarges the same picture.
+
 ## 2026-12-27: How the battlefield works
 
 - **Six action points a turn.** One carries a mech 2 to 4 tiles, depending on its speed, and weapons cost 1 to 3. A small number can be planned in your head.

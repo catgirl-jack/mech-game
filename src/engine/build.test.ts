@@ -31,8 +31,9 @@ const cannon: Weapon = {
   shots: 1,
   accuracy: 70,
   minRange: 0,
-  range: 500,
-  battle: { damage: 10, shots: 1, accuracy: 75, minRange: 0, range: 12, actions: 2, indirect: false },
+  range: 10,
+  actions: 2,
+  indirect: false,
 };
 const sink: System = { id: 'sink', name: 'Heat Sink', weight: 500, space: 1, cooling: 2, power: 0, cost: 2_000 };
 const generator: System = { ...sink, id: 'generator', name: 'Generator', cooling: 0, power: 5 };
@@ -73,10 +74,10 @@ describe('a legal build', () => {
 
   it('is faster when it is lighter', () => {
     expect(explain(report(plain).speed)).toBe(
-      'Speed: 130 (Test Frame, 2000 tonne-metres ÷ 15300 kg) = 130 m a round',
+      'Stride: 1 (Test Frame, 2000 engine ÷ 15.3 t ÷ 75, rounded down) = 1 tiles',
     );
     const stripped = fitted({}, { head: 0, torso: 0, leftArm: 0, rightArm: 0, legs: 0 });
-    expect(report(stripped).speed.value).toBe(153);
+    expect(report(stripped).speed.value).toBe(2);
   });
 
   it('shows the working for every stat, and the parts always match the total', () => {

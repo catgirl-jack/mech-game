@@ -4,6 +4,8 @@ import { total, type Stat, type StatPart } from './stat';
 /** Each point of armour stops one point of damage. */
 export const ARMOUR_WEIGHT = 20;
 export const ARMOUR_COST = 500;
+/** Engine strength needed to carry one tonne one tile for each action point. */
+const DRIVE_PER_TILE = 75;
 
 /** The most items one location can list. It keeps damaged or edited saves from slowing the game down. */
 const MAX_ITEMS = 40;
@@ -33,11 +35,11 @@ export interface BuildReport {
   power: Limit;
   space: Record<Location, Limit>;
   armour: Record<Location, Limit>;
-  /** Heat made in a round if every weapon fires. */
+  /** Heat made in a turn if every weapon fires. */
   heat: Stat;
-  /** Heat removed each round. Heat may be higher than this, but the mech will then warm up. */
+  /** Heat removed each turn. Heat may be higher than this, but the mech will then warm up. */
   cooling: Stat;
-  /** How far it can move in a round. */
+  /** How many tiles one action point carries it. */
   speed: Stat;
   cost: Stat;
 }
@@ -140,16 +142,16 @@ export function checkBuild(build: Build, catalogue: Catalogue): BuildResult {
       used: total(`${LOCATION_NAMES[location]} armour`, 'points', [{ label: 'Fitted', value: build.armour[location] }]),
       limit: total(`${LOCATION_NAMES[location]} armour limit`, 'points', [fromChassis(chassis.maxArmour[location])]),
     })),
-    heat: total('Heat if everything fires', 'heat a round', itemParts(weapons, (item) => (item as Weapon).heat)),
-    cooling: total('Cooling', 'heat a round', [
+    heat: total('Heat if everything fires', 'heat a turn', itemParts(weapons, (item) => (item as Weapon).heat)),
+    cooling: total('Cooling', 'heat a turn', [
       fromChassis(chassis.cooling),
       ...itemParts(systems, (item) => (item as System).cooling),
     ]),
-    speed: total('Speed', 'm a round', [
+    speed: total('Stride', 'tiles', [
       {
         label: chassis.name,
-        value: Math.floor((chassis.drive * 1000) / weight.value),
-        working: `${chassis.drive} tonne-metres ÷ ${weight.value} kg`,
+        value: Math.max(1, Math.floor((chassis.drive * 1000) / weight.value / DRIVE_PER_TILE)),
+        working: `${chassis.drive} engine ÷ ${weight.value / 1000} t ÷ ${DRIVE_PER_TILE}, rounded down`,
       },
     ]),
     cost: total('Cost', 'credits', [

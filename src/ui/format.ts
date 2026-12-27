@@ -3,6 +3,7 @@ const plain = new Intl.NumberFormat('en-GB');
 export const number = (value: number) => plain.format(value);
 
 const UNITS: Record<string, [one: string, many: string]> = {
+  tiles: ['tile', 'tiles'],
   slots: ['slot', 'slots'],
   points: ['point', 'points'],
   credits: ['credit', 'credits'],

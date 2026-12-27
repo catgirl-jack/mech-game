@@ -14,7 +14,7 @@ const none: Record<Location, readonly string[]> = { head: [], torso: [], leftArm
 
 /** A workable but unremarkable mech for each chassis. There is plenty to improve. */
 const STARTING_EQUIPMENT: Record<string, Partial<Record<Location, readonly string[]>>> = {
-  tinker: { torso: ['cutter', 'heat-sink'], leftArm: ['rocket-rack'], rightArm: ['cutter'] },
+  tinker: { torso: ['long-beam', 'heat-sink', 'heat-sink'], leftArm: ['cutter'] },
   drover: { torso: ['slug-cannon', 'heat-sink', 'heat-sink'], leftArm: ['cutter', 'cutter'], rightArm: ['rocket-rack'] },
   millstone: {
     torso: ['slug-cannon', 'mortar', 'heat-sink', 'heat-sink'],
@@ -26,7 +26,7 @@ const STARTING_EQUIPMENT: Record<string, Partial<Record<Location, readonly strin
 export function startingBuild(id: string): Build {
   const { maxArmour } = findChassis(id);
   const armour = Object.fromEntries(
-    LOCATIONS.map((location) => [location, Math.floor((maxArmour[location] * 6) / 10)]),
+    LOCATIONS.map((location) => [location, Math.floor((maxArmour[location] * 7) / 10)]),
   ) as Build['armour'];
   return { chassis: id, armour, equipment: { ...none, ...STARTING_EQUIPMENT[id] } };
 }

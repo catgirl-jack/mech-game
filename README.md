@@ -2,7 +2,7 @@
 
 A free, turn-based tactics game in the browser. Build a squad of mechs part by part, out-think the enemy on an isometric battlefield, and let the workshop run while you are away.
 
-**[Play it here.](https://catgirl-jack.github.io/mech-game/)** This is an early test of the mech rules: five automatic duels, three mechs and nothing saved yet. The tactical battles are being built next. Progress is tracked in the [milestones](https://github.com/catgirl-jack/mech-game/milestones).
+**[Play it here.](https://catgirl-jack.github.io/mech-game/)** This is the first playable battle: pick and refit two mechs, then take a flooded megacity street from three salvagers. Nothing is saved yet. Progress is tracked in the [milestones](https://github.com/catgirl-jack/mech-game/milestones).
 
 "Mech Game" is a working title.
 
@@ -25,7 +25,9 @@ npm install
 npm run dev
 ```
 
-`npm run check` runs every check except the browser tests. Those run with `npm run build && npm run test:browser`. `npm run balance` runs thousands of fights and prints how each weapon and contract is doing.
+`npm run check` runs every check except the browser tests. Those run with `npm run build && npm run test:browser`. `npm run balance` plays every squad through every mission many times, with the computer on both sides.
+
+The pictures in `public/art` are made from models written in code. After changing a map or a model, run `python3 art/build.py`. See [art/README.md](art/README.md).
 
 ## Licence
 

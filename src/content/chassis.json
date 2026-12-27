@@ -6,8 +6,8 @@
     "maxWeight": 20000,
     "frameWeight": 5000,
     "power": 12,
-    "cooling": 9,
-    "heatLimit": 30,
+    "cooling": 10,
+    "heatLimit": 32,
     "drive": 3600,
     "cost": 900000,
     "space": {
@@ -18,18 +18,18 @@
       "legs": 2
     },
     "maxArmour": {
-      "head": 18,
-      "torso": 50,
-      "leftArm": 24,
-      "rightArm": 24,
-      "legs": 40
+      "head": 20,
+      "torso": 70,
+      "leftArm": 30,
+      "rightArm": 30,
+      "legs": 54
     },
     "structure": {
-      "head": 12,
-      "torso": 28,
-      "leftArm": 14,
-      "rightArm": 14,
-      "legs": 22
+      "head": 14,
+      "torso": 38,
+      "leftArm": 18,
+      "rightArm": 18,
+      "legs": 28
     }
   },
   {

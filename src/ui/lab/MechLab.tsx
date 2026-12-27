@@ -1,29 +1,20 @@
 import { LOCATIONS, type Location } from '../../content/schema';
 import { checkBuild, type Build } from '../../engine/build';
-import type { Orders } from '../../engine/orders';
-import { number } from '../format';
 import { MechDiagram, type PartState } from '../MechDiagram';
-import { catalogue, findChassis } from './builds';
+import { catalogue, findChassis, startingBuild } from './builds';
 import { LocationCard } from './LocationCard';
-import { OrdersPanel } from './OrdersPanel';
 import { PartsList } from './PartsList';
 import { Totals } from './Totals';
 
 interface Props {
   build: Build;
-  orders: Orders;
-  onChassis: (id: string) => void;
   onBuild: (build: Build) => void;
-  onOrders: (orders: Orders) => void;
-  /** Reasons outside the build itself, such as a contract's weight limit. */
-  refusals: readonly string[];
-  onFight: () => void;
+  onDone: () => void;
 }
 
-export function MechLab({ build, orders, onChassis, onBuild, onOrders, refusals, onFight }: Props) {
+export function MechLab({ build, onBuild, onDone }: Props) {
   const chassis = findChassis(build.chassis);
-  const { problems: faults, report } = checkBuild(build, catalogue);
-  const problems = [...refusals, ...faults];
+  const { problems, report } = checkBuild(build, catalogue);
   const parts = Object.fromEntries(
     LOCATIONS.map((location): [Location, PartState] => [
       location,
@@ -38,17 +29,7 @@ export function MechLab({ build, orders, onChassis, onBuild, onOrders, refusals,
   return (
     <div className="lab">
       <section className="bench" aria-labelledby="bench-name">
-        <h2 id="bench-name">Your mech</h2>
-        <div className="choices chassis" role="radiogroup" aria-label="Chassis">
-          {catalogue.chassis.map(({ id, name, weightClass, maxWeight }) => (
-            <label key={id}>
-              <input type="radio" name="chassis" checked={id === build.chassis} onChange={() => onChassis(id)} />
-              <span>
-                <strong>{name}</strong> {weightClass}, {number(maxWeight / 1000)} t
-              </span>
-            </label>
-          ))}
-        </div>
+        <h2 id="bench-name">Refit {chassis.name}</h2>
         <div className="layout">
           <figure>
             <MechDiagram chassis={chassis} parts={parts} title={`${chassis.name}, armour fitted`} />
@@ -77,12 +58,14 @@ export function MechLab({ build, orders, onChassis, onBuild, onOrders, refusals,
               </>
             )}
           </div>
-          <button type="button" className="main" disabled={problems.length > 0} onClick={onFight}>
-            Fight
+          <button type="button" className="main" disabled={problems.length > 0} onClick={onDone}>
+            Done
+          </button>
+          <button type="button" className="plain" onClick={() => onBuild(startingBuild(build.chassis))}>
+            Put back the standard fit
           </button>
         </div>
         {report ? <Totals report={report} /> : null}
-        <OrdersPanel orders={orders} heatLimit={chassis.heatLimit} onChange={onOrders} />
       </div>
     </div>
   );

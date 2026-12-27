@@ -16,8 +16,6 @@ export const VENT = 5;
 export const WATER_COOLING = 4;
 /** A battle this long is a draw. */
 export const MAX_ROUNDS = 30;
-/** Speed is in metres a round. This much of it lets one action point carry a mech one tile. */
-export const SPEED_PER_TILE = 45;
 
 export interface Slot {
   location: Location;

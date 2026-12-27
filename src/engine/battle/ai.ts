@@ -36,7 +36,7 @@ const torsoLeft = ({ condition }: Mech) => condition.armour.torso + condition.st
 
 /** Aiming for the torso pays off once a volley could end the fight, or when the target cannot dodge. */
 const aimAt = (target: Mech, gun: Mounted): Aim =>
-  target.shutDown || torsoLeft(target) <= gun.weapon.battle.damage * gun.weapon.battle.shots * 2 ? 'torso' : 'any';
+  target.shutDown || torsoLeft(target) <= gun.weapon.damage * gun.weapon.shots * 2 ? 'torso' : 'any';
 
 function bestVolley(battle: Battle, mech: Mech, actions: number): Volley | null {
   // It will run hot, but not so hot that it shuts down.
@@ -51,13 +51,13 @@ function bestVolley(battle: Battle, mech: Mech, actions: number): Volley | null 
         const odds = prospect(battle, mech, target, gun.weapon, aim);
         return typeof odds === 'string' ? [] : [{ gun, aim, average: odds.average }];
       })
-      .sort((a, b) => b.average * a.gun.weapon.battle.actions - a.average * b.gun.weapon.battle.actions);
+      .sort((a, b) => b.average * a.gun.weapon.actions - a.average * b.gun.weapon.actions);
     const guns: Volley['guns'] = [];
     let [left, heat, worth] = [actions, 0, 0];
     for (const { gun, aim, average } of choices) {
-      if (gun.weapon.battle.actions > left || heat + gun.weapon.heat > spare) continue;
+      if (gun.weapon.actions > left || heat + gun.weapon.heat > spare) continue;
       guns.push({ gun, aim });
-      left -= gun.weapon.battle.actions;
+      left -= gun.weapon.actions;
       heat += gun.weapon.heat;
       worth += average;
     }

@@ -1,32 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
-import { contracts } from '../content';
-import type { Contract } from '../content/schema';
+import { fields, missions } from '../content';
+import type { Mission } from '../content/schema';
+import { startBattle, type Entrant } from '../engine/battle/battle';
+import type { Battle } from '../engine/battle/state';
+import { summarise, type Entry, type Summary } from '../engine/battle/summary';
 import type { Build } from '../engine/build';
-import { checkEntry } from '../engine/contract';
-import { fight, type Fight } from '../engine/fight';
-import { DEFAULT_ORDERS, type Orders } from '../engine/orders';
-import { Battle } from './battle/Battle';
-import { Contracts } from './battle/Contracts';
+import { BattleScreen } from './battle/BattleScreen';
+import { Report } from './battle/Report';
+import { Briefing } from './Briefing';
 import { catalogue, findChassis, startingBuild } from './lab/builds';
 import { MechLab } from './lab/MechLab';
-import { Report } from './battle/Report';
 
 const repository = 'https://github.com/catgirl-jack/mech-game';
 
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
 
-export function App() {
-  const [contract, setContract] = useState<Contract>(contracts[0] as Contract);
-  const [chassis, setChassis] = useState('drover');
-  /** Each chassis keeps its own build, so switching back and forth loses nothing. */
-  const [builds, setBuilds] = useState<Record<string, Build>>({});
-  const [orders, setOrders] = useState<Orders>(DEFAULT_ORDERS);
-  const [beaten, setBeaten] = useState<ReadonlySet<string>>(new Set());
-  const [battle, setBattle] = useState<Fight | null>(null);
-  const [view, setView] = useState<'workshop' | 'replay' | 'report'>('workshop');
-  const main = useRef<HTMLElement>(null);
+/** Two of the same chassis get numbers, so that every line in a battle says who it is about. */
+export const nameSquad = (squad: readonly Build[]): Entrant[] =>
+  squad.map((build, index) => {
+    const { name } = findChassis(build.chassis);
+    const twins = squad.filter(({ chassis }) => chassis === build.chassis).length > 1;
+    return { name: twins ? `${name} ${index + 1}` : name, build };
+  });
 
-  const build = builds[chassis] ?? startingBuild(chassis);
+type View = { at: 'briefing' } | { at: 'refit'; slot: number } | { at: 'battle'; start: Battle } | { at: 'report'; summary: Summary };
+
+export function App() {
+  const [mission] = useState<Mission>(missions[0] as Mission);
+  const [squad, setSquad] = useState<readonly Build[]>([startingBuild('drover'), startingBuild('tinker')]);
+  const [view, setView] = useState<View>({ at: 'briefing' });
+  const main = useRef<HTMLElement>(null);
 
   // Changing screen starts at the top, for eyes and for screen readers.
   const firstView = useRef(true);
@@ -37,61 +40,42 @@ export function App() {
     }
     window.scrollTo(0, 0);
     main.current?.focus();
-  }, [view]);
+  }, [view.at]);
 
-  const startFight = () => {
-    setBattle(
-      fight(
-        {
-          seed: newSeed(),
-          distance: contract.distance,
-          player: { name: `Your ${findChassis(chassis).name}`, build, orders },
-          enemy: contract.enemy,
-        },
-        catalogue,
-      ),
-    );
-    setView('replay');
+  const change = (slot: number, build: Build) => setSquad(squad.map((entry, index) => (index === slot ? build : entry)));
+  const begin = () => {
+    const field = fields.find(({ id }) => id === mission.field);
+    if (!field) throw new Error(`There is no field called "${mission.field}"`);
+    setView({ at: 'battle', start: startBattle({ field, seed: newSeed(), player: nameSquad(squad), enemy: mission.enemy }, catalogue) });
   };
-  const finish = () => {
-    if (battle?.winner === 'player') setBeaten(new Set([...beaten, contract.id]));
-    setView('report');
-  };
+  const finish = (start: Battle) => (entries: readonly Entry[]) => setView({ at: 'report', summary: summarise(start, entries) });
 
+  const inBattle = view.at === 'battle';
   return (
-    <>
+    <div className={inBattle ? 'page in-battle' : 'page'}>
       <header className="masthead">
         <h1>Mech Game</h1>
-        <p>Early version. Nothing is saved yet.</p>
+        <p>{inBattle ? mission.name : 'Early version. Nothing is saved yet.'}</p>
       </header>
       <main ref={main} tabIndex={-1}>
-        {battle && view === 'replay' ? (
-          <Battle fight={battle} onFinish={finish} />
-        ) : battle && view === 'report' ? (
-          <Report
-            fight={battle}
-            onWorkshop={() => setView('workshop')}
-            onAgain={startFight}
-            onReplay={() => setView('replay')}
-          />
-        ) : (
-          <>
-            <Contracts contract={contract} beaten={beaten} onChoose={setContract} />
-            <MechLab
-              build={build}
-              orders={orders}
-              refusals={checkEntry(build, contract, catalogue)}
-              onChassis={setChassis}
-              onBuild={(next) => setBuilds({ ...builds, [next.chassis]: next })}
-              onOrders={setOrders}
-              onFight={startFight}
-            />
-          </>
-        )}
+        {view.at === 'briefing' ? (
+          <Briefing mission={mission} squad={squad} onChange={change} onRefit={(slot) => setView({ at: 'refit', slot })} onStart={begin} />
+        ) : null}
+        {view.at === 'refit' ? (
+          <MechLab build={squad[view.slot] as Build} onBuild={(build) => change(view.slot, build)} onDone={() => setView({ at: 'briefing' })} />
+        ) : null}
+        {view.at === 'battle' ? (
+          <BattleScreen start={view.start} onOver={finish(view.start)} onLeave={() => setView({ at: 'briefing' })} />
+        ) : null}
+        {view.at === 'report' ? (
+          <Report summary={view.summary} onAgain={begin} onBriefing={() => setView({ at: 'briefing' })} />
+        ) : null}
       </main>
-      <footer className="quiet">
-        <a href={repository}>Source code and progress</a>
-      </footer>
-    </>
+      {inBattle ? null : (
+        <footer className="quiet">
+          <a href={repository}>Source code and progress</a>
+        </footer>
+      )}
+    </div>
   );
 }
