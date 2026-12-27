@@ -4,20 +4,33 @@ Work is tracked in [issues](https://github.com/catgirl-jack/mech-game/issues) an
 
 | Milestone | What it delivers | Approved when |
 | --- | --- | --- |
-| M0 Foundations | Repository, automated checks and a live page | A merged change appears on the live site by itself |
-| M1 Combat proof | 3 chassis, 6 weapons, a small mech lab, automatic fights and full reports | The owner plays it, understands each loss and wants another go |
-| M2 Mech lab and balance | 6 chassis, about 12 weapons, orders, live commands and the balance tester | At least 4 different builds work, and none wins more than 60% |
-| M3 Workshop and saves | Repair, build and research queues, offline progress and saves | A seven-day absence is credited correctly, and saves survive an update |
-| M4 War zone | About 30 contracts, the stronghold and redeployment | Simulated play at an hour a day finishes in 3 to 4 weeks |
-| M5 First session and polish | Guided opening, phone layout, accessibility, art and sound | A new player wins and rebuilds within 10 minutes |
-| M6 Version 1 release | Outside playtests, fixes and a public launch | The owner approves the release |
+| M0 Foundations | Repository, automated checks and a live page | Done |
+| M1 Rules proof | Mechs, weapons, heat, damage by part, the mech lab and reports, shown in automatic duels | Done. The duels led to the change to tactics |
+| M2 Tactics proof | One isometric battlefield with height and cover, two mechs against three, action points and an enemy that thinks | The owner plays it, has to think, and wants another go |
+| M3 Squad and missions | Four mechs, 6 chassis, about 12 weapons, several kinds of mission and the balance tester for squads | At least 4 different squads work, and no mech wins more than 60% |
+| M4 Workshop, patrols and saves | Repair, build and research queues, patrols, offline progress and saves | A seven-day absence is credited correctly, and saves survive an update |
+| M5 War zone | About 20 missions, the stronghold and redeployment | Simulated play at an hour a day finishes in 3 to 4 weeks |
+| M6 First session and polish | Guided opening, phone layout, accessibility, art and sound | A new player wins and rebuilds within 15 minutes |
+| M7 Version 1 release | Outside playtests, fixes and a public launch | The owner approves the release |
 
-M1 is the real test of the idea. If it is not fun, combat changes before anything else is built.
+M2 is the real test of the idea. If it is not fun, combat changes before anything else is built.
 
-Later milestones are broken into issues only once the one before them is approved. PvP, companies and subscriptions get their own discovery phase after M6.
+Later milestones are broken into issues only once the one before them is approved. PvP, companies and subscriptions get their own discovery phase after M7.
+
+## What carries over from the duels
+
+| Part | What happens to it |
+| --- | --- |
+| Dice, explained stats, heat, damage by part | Kept as they are |
+| Mech model, content checks and the mech lab | Kept. Movement and ranges change from metres to tiles |
+| Chance to hit | Kept, with height, cover and facing added |
+| Battle report | Kept, and widened to a squad |
+| Balance run | Kept, with the computer playing whole squads |
+| Orders | Become the instructions for patrols |
+| The one-on-one fight and its replay | Replaced by the battlefield. The live site keeps the duels until M2 is ready |
 
 ## How the parts fit together
 
 Content files feed the engine. The engine decides every fight. The browser game, the balance tester and a later PvP server all use that same engine.
 
-Offline progress is calculated when the player returns, by jumping from one finished job to the next. The queue holds up to seven days of work.
+Patrols are ordinary battles that the computer plays for the player, using the same rules. Offline progress is calculated when the player returns, by jumping from one finished job to the next. The queue holds up to seven days of work.

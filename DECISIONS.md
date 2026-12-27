@@ -2,6 +2,19 @@
 
 Newest first. Each entry says what was decided and why. To reverse one, add a new entry.
 
+## 2026-12-27: The game becomes turn-based tactics
+
+After M1, the owner chose to move from automatic duels to a 2D isometric tactics game with incremental elements, in the spirit of Front Mission. This replaces "Automatic combat with orders" and "Fights run in rounds, and both sides act at once" below.
+
+How it will work, and why:
+
+- **A squad, not one mech.** Flanking, covering and choosing who takes the hit need more than one piece on the board. Starting with two keeps the first battle simple.
+- **The player gives every order in a new mission.** Automatic play is kept for patrols, which repeat missions already beaten. An idle game that also plays the interesting part has nothing left for the player to do.
+- **Aiming stays a gamble.** In Front Mission, choosing the exact part every time made fights too easy, and having no say felt unfair. Our existing rule, where about half of aimed hits land as intended, sits between the two.
+- **Dice stay, but nothing is a surprise.** The odds and likely results are shown before an attack is confirmed.
+- **Small maps.** They fit on a screen, and a mission fits into 10 to 15 minutes, so an hour a day still means several battles.
+- **The view turns in quarter steps.** Tall ground hides what is behind it in an isometric view, and four fixed angles solve that without a free camera.
+
 ## 2026-12-22: First balance changes
 
 `npm run balance` samples random mechs, has them fight each other, and searches for the best answer to each contract. Its first run led to these changes:
@@ -74,7 +87,7 @@ A mech cannot go over its weight, power, space or armour limits. It can carry we
 
 One point of armour stops one point of damage, weighs 20 kg and costs 500 credits. These are starting values.
 
-## 2026-12-22: Fights run in rounds, and both sides act at once
+## 2026-12-22: Fights run in rounds, and both sides act at once (replaced on 2026-12-27)
 
 A round is five seconds. Rounds make the numbers easy to explain ("24 heat made, 18 cooled"), which matters more here than smooth motion. Both mechs act on how things stood when the round began, so neither gains from going first. A fight still going after 60 rounds is a draw.
 
@@ -104,7 +117,7 @@ An early draft reduced rewards after a set number of hours. The owner rejected i
 
 Version 1 proves that building and fighting is fun before accounts, PvP or companies exist. Browser saves can be edited, so they will never carry over into PvP.
 
-## 2026-12-22: Automatic combat with orders
+## 2026-12-22: Automatic combat with orders (replaced on 2026-12-27)
 
 Players can be away while a fight happens, so depth comes from the build and the orders. Live commands should help only a little.
 

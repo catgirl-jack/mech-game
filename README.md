@@ -1,8 +1,8 @@
 # Mech Game
 
-A free browser game about building a mech, sending it to fight, seeing exactly why it won or lost, and rebuilding it.
+A free, turn-based tactics game in the browser. Build a squad of mechs part by part, out-think the enemy on an isometric battlefield, and let the workshop run while you are away.
 
-**[Play it here.](https://catgirl-jack.github.io/mech-game/)** It is an early version: five fights, three mechs and nothing saved yet. Progress is tracked in the [milestones](https://github.com/catgirl-jack/mech-game/milestones).
+**[Play it here.](https://catgirl-jack.github.io/mech-game/)** This is an early test of the mech rules: five automatic duels, three mechs and nothing saved yet. The tactical battles are being built next. Progress is tracked in the [milestones](https://github.com/catgirl-jack/mech-game/milestones).
 
 "Mech Game" is a working title.
 
