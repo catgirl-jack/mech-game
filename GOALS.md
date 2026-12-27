@@ -32,12 +32,15 @@ It works if a player stops to think before a move, sees why a plan worked or fai
 | Damage | By part. Arms carry weapons, legs carry movement, and losing the torso or head ends that mech's fight |
 | Aiming | A pilot can aim for a part, which is harder to hit and lands there about half the time |
 | Luck | Shots roll dice, with the odds always shown |
+| Sizes | Players field three: S (12' 6"), M (18' 6") and L (32' 6"). XL machines (62' 4") are bosses that players cannot own |
+| Footprint | On 10-foot tiles, S and M stand on one tile, L on 2×2 and a boss on 4×4 |
 | View | 2D isometric, turning in quarter steps |
+| Look | Fine pixel art with smooth, moving light and reflections. See [the art guide](docs/ART.md) |
 | Progress while away | The workshop builds, repairs and researches. Patrols repeat missions already beaten |
 | Losing | Costs repairs, time and some parts. Mechs and pilots are never lost for good |
 | Resets | Only by choice, by redeploying to a new war zone. No forced wipes |
 | Version 1 | Single-player, in the browser, with no account |
-| Setting | Original universe |
+| Setting | Original universe. One war fought across very different regions, such as an overgrown megacity and a frozen tundra |
 | Playtime | A full day away is worth about three hours of active play |
 
 ## Version 1
@@ -45,12 +48,12 @@ It works if a player stops to think before a move, sees why a plan worked or fai
 | Area | Done when |
 | --- | --- |
 | Battles | A mission takes 10 to 15 minutes, and test players say they had to think |
-| Mech lab | 6 chassis in 3 weight classes and about 12 weapons. At least 4 clearly different squads can finish the war zone |
+| Mech lab | 6 chassis, two in each of the 3 sizes, and about 12 weapons. At least 4 clearly different squads can finish the war zone |
 | Balance | No mech wins more than 60% against a mixed field of equal-weight rivals, with the computer playing both sides |
 | Repeatable | The same squads, orders and seed always give the same result |
 | Reports | Test players can say why they lost |
 | Workshop and patrols | Both run while away. A seven-day absence is credited correctly |
-| Progress | About 20 missions, a stronghold and one redeployment. An hour a day finishes in 3 to 4 weeks |
+| Progress | About 20 missions in at least 2 regions, a stronghold with a boss, and one redeployment. An hour a day finishes in 3 to 4 weeks |
 | First session | A new player wins a battle and changes a mech within 15 minutes |
 | Access | Works on desktop and phone, by keyboard, and without relying on colour |
 | Saves | Automatic, with export and import, also in the middle of a battle. A save survives a game update |

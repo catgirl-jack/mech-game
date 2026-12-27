@@ -6,12 +6,14 @@ Work is tracked in [issues](https://github.com/catgirl-jack/mech-game/issues) an
 | --- | --- | --- |
 | M0 Foundations | Repository, automated checks and a live page | Done |
 | M1 Rules proof | Mechs, weapons, heat, damage by part, the mech lab and reports, shown in automatic duels | Done. The duels led to the change to tactics |
-| M2 Tactics proof | One isometric battlefield with height and cover, two mechs against three, action points and an enemy that thinks | The owner plays it, has to think, and wants another go |
+| M2 Tactics proof | One isometric battlefield with height and cover, mechs in all three sizes, two mechs against three, action points and an enemy that thinks. Drawn in the agreed style | The owner plays it, has to think, and wants another go |
 | M3 Squad and missions | Four mechs, 6 chassis, about 12 weapons, several kinds of mission and the balance tester for squads | At least 4 different squads work, and no mech wins more than 60% |
 | M4 Workshop, patrols and saves | Repair, build and research queues, patrols, offline progress and saves | A seven-day absence is credited correctly, and saves survive an update |
-| M5 War zone | About 20 missions, the stronghold and redeployment | Simulated play at an hour a day finishes in 3 to 4 weeks |
+| M5 War zone | About 20 missions in at least 2 regions, the stronghold and its boss, and redeployment | Simulated play at an hour a day finishes in 3 to 4 weeks |
 | M6 First session and polish | Guided opening, phone layout, accessibility, art and sound | A new player wins and rebuilds within 15 minutes |
 | M7 Version 1 release | Outside playtests, fixes and a public launch | The owner approves the release |
+
+M2 takes place in the megacity and has no boss. Bosses need the ordinary fight to work first.
 
 M2 is the real test of the idea. If it is not fun, combat changes before anything else is built.
 
