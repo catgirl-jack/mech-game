@@ -12,7 +12,16 @@
     "shots": 1,
     "accuracy": 80,
     "minRange": 0,
-    "range": 300
+    "range": 300,
+    "battle": {
+      "damage": 16,
+      "shots": 1,
+      "accuracy": 82,
+      "minRange": 0,
+      "range": 6,
+      "actions": 1,
+      "indirect": false
+    }
   },
   {
     "id": "long-beam",
@@ -27,7 +36,16 @@
     "shots": 1,
     "accuracy": 78,
     "minRange": 0,
-    "range": 850
+    "range": 850,
+    "battle": {
+      "damage": 30,
+      "shots": 1,
+      "accuracy": 80,
+      "minRange": 0,
+      "range": 16,
+      "actions": 3,
+      "indirect": false
+    }
   },
   {
     "id": "scattergun",
@@ -42,7 +60,16 @@
     "shots": 5,
     "accuracy": 61,
     "minRange": 0,
-    "range": 200
+    "range": 200,
+    "battle": {
+      "damage": 7,
+      "shots": 6,
+      "accuracy": 68,
+      "minRange": 0,
+      "range": 4,
+      "actions": 2,
+      "indirect": false
+    }
   },
   {
     "id": "slug-cannon",
@@ -57,7 +84,16 @@
     "shots": 1,
     "accuracy": 72,
     "minRange": 0,
-    "range": 600
+    "range": 600,
+    "battle": {
+      "damage": 30,
+      "shots": 1,
+      "accuracy": 76,
+      "minRange": 0,
+      "range": 11,
+      "actions": 2,
+      "indirect": false
+    }
   },
   {
     "id": "rocket-rack",
@@ -72,7 +108,16 @@
     "shots": 6,
     "accuracy": 66,
     "minRange": 150,
-    "range": 500
+    "range": 500,
+    "battle": {
+      "damage": 6,
+      "shots": 6,
+      "accuracy": 64,
+      "minRange": 3,
+      "range": 10,
+      "actions": 2,
+      "indirect": false
+    }
   },
   {
     "id": "mortar",
@@ -87,6 +132,15 @@
     "shots": 5,
     "accuracy": 60,
     "minRange": 350,
-    "range": 900
+    "range": 900,
+    "battle": {
+      "damage": 10,
+      "shots": 4,
+      "accuracy": 62,
+      "minRange": 5,
+      "range": 15,
+      "actions": 3,
+      "indirect": true
+    }
   }
 ]

@@ -30,6 +30,20 @@ export interface Weapon {
   minRange: number;
   /** It cannot fire further than this. */
   range: number;
+  /** How it works on the battlefield. The fields above are for the duels, and go when the duels do. */
+  battle: {
+    /** Damage done by each shot that hits. */
+    damage: number;
+    shots: number;
+    accuracy: number;
+    /** Reach in tiles. Closer than `minRange`, the weapon is hard to aim. */
+    minRange: number;
+    range: number;
+    /** Action points needed to fire it. */
+    actions: number;
+    /** It drops shots from above, so it needs no clear line and ignores cover. */
+    indirect: boolean;
+  };
 }
 
 /** Equipment that is not a weapon, such as a heat sink or an extra generator. */
@@ -147,6 +161,15 @@ const weaponShape: Record<keyof Weapon, Check | Shape> = {
   accuracy: whole(5, 95),
   minRange: whole(0, 5_000),
   range: whole(1, 5_000),
+  battle: {
+    damage: whole(1, 1_000),
+    shots: whole(1, 20),
+    accuracy: whole(5, 95),
+    minRange: whole(0, 40),
+    range: whole(1, 40),
+    actions: whole(1, 6),
+    indirect: (value) => (typeof value === 'boolean' ? null : `must be true or false, but is ${show(value)}`),
+  },
 };
 
 const systemShape: Record<keyof System, Check | Shape> = {
@@ -283,3 +306,45 @@ export function checkSharedIds(weapons: unknown, systems: unknown): string[] {
     .filter((entry) => taken.has(entry))
     .map((entry) => `system ${show(entry)}: id ${show(entry)} is already used by a weapon`);
 }
+
+/** A battle on offer: where it is fought and who is waiting. */
+export interface Mission {
+  id: string;
+  name: string;
+  field: string;
+  brief: string;
+  /** The most a squad's chassis may weigh together, in kilograms. */
+  weightLimit: number;
+  enemy: readonly {
+    name: string;
+    build: { chassis: string; armour: Record<Location, number>; equipment: Record<Location, readonly string[]> };
+  }[];
+}
+
+const entrantShape: Shape = {
+  name,
+  build: {
+    chassis: id,
+    armour: perLocation(0, 10_000),
+    equipment: Object.fromEntries(LOCATIONS.map((location) => [location, idList])),
+  },
+};
+
+// The engine decides whether each build and field is legal. Tests start every mission to prove it.
+const missionShape: Record<keyof Mission, Check | Shape> = {
+  id,
+  name,
+  field: id,
+  brief: text,
+  weightLimit: whole(1, 1_000_000),
+  enemy: (value) => {
+    if (!Array.isArray(value) || value.length === 0) return `must be a list of mechs, but is ${show(value)}`;
+    const found = value.flatMap((entry: unknown, index) =>
+      isRecord(entry) ? checkShape(entry, entrantShape, `${index + 1} `) : [`${index + 1} must be a group of values`],
+    );
+    return found.length > 0 ? `has problems: ${found.join('; ')}` : null;
+  },
+};
+
+/** Returns every problem in a list of missions. An empty result means they are all valid. */
+export const checkMissions = (list: unknown) => checkList('mission', list, missionShape, () => []);

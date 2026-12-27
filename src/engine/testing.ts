@@ -32,6 +32,7 @@ const weapon = (change: Partial<Weapon> & { id: string }): Weapon => ({
   accuracy: 75,
   minRange: 0,
   range: 600,
+  battle: { damage: 10, shots: 1, accuracy: 75, minRange: 0, range: 12, actions: 2, indirect: false },
   ...change,
 });
 const system = (change: Partial<System> & { id: string }): System => ({
